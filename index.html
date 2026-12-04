@@ -34,6 +34,7 @@
   "telephone": "+48501089189",
   "taxID": "8981995853",
   "email": "m.niewiadomski@bizgate-lex.pl",
+  "knowsLanguage": ["pl", "en"],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "ul. Dicksteina 6/17",
@@ -305,6 +306,16 @@
     .hero{padding:56px 0 64px;}
     section.block{padding:64px 0;}
   }
+  .call-fab{display:none;}
+  @media (max-width: 720px){
+    .call-fab{display:flex;align-items:center;justify-content:center;gap:10px;
+      position:fixed;left:16px;right:16px;bottom:16px;z-index:60;
+      background:var(--green);color:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;
+      padding:15px 20px;border-radius:999px;box-shadow:0 10px 28px -8px rgba(15,39,82,0.45);}
+    .call-fab:active{background:var(--green-dark);}
+    .call-fab svg{width:20px;height:20px;flex-shrink:0;}
+    footer{padding-bottom:96px;}
+  }
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;}
   }
@@ -503,6 +514,8 @@
     </div>
   </div>
 </footer>
+
+<a href="tel:+48501089189" class="call-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Zadzwoń: 501 089 189</a>
 
 <script>
   const menuBtn = document.getElementById('menuBtn');
