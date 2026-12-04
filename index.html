@@ -52,6 +52,63 @@
 }
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ile kosztuje pomoc prawna?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To zależy od sprawy. Stosuję wynagrodzenie ryczałtowe, stawkę godzinową albo wynagrodzenie podstawowe z dodatkiem za osiągnięty wynik (success fee). Success fee obliczam w czytelny sposób, określony w umowie, więc z góry wiesz, ile zapłacisz w danym scenariuszu. Wycenę zawsze znasz przed rozpoczęciem pracy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy pierwsza rozmowa jest płatna?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Najczęściej nie. Jeśli wymaga na przykład wcześniejszej analizy obszernej dokumentacji, informuję o stawce z góry, zanim cokolwiek zrobię."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gdzie odbywają się spotkania?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "W kancelarii, u klienta albo online, w zależności od tego, co dla Ciebie wygodniejsze. Wiele spraw można prowadzić w całości zdalnie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy możliwa jest współpraca poza Wrocławiem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Prowadzę sprawy przed sądami i urzędami w całej Polsce."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mam termin za kilka dni. Czy to nie za późno?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Przyjmuję sprawy pilne, np. gdy trzeba szybko złożyć apelację, sprzeciw od nakazu zapłaty czy odpowiedź na pozew. Zadzwoń możliwie od razu po otrzymaniu pisma. Każdy dzień ma wtedy znaczenie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy wynik sprawy jest gwarantowany?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Zabraniają tego zasady etyki zawodowej, a rzetelność nie pozwala obiecywać rozstrzygnięcia, które ostatecznie zależy od sądu. Gwarantuję natomiast pełne zaangażowanie, uczciwą ocenę szans i jasną informację o ryzyku."
+      }
+    }
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -308,6 +365,40 @@
     .services-grid{grid-template-columns:repeat(2,1fr);}
   }
 
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;margin-bottom:64px;counter-reset:step;}
+  .steps::before{content:"";position:absolute;top:22px;left:23px;right:calc(25% - 38px);height:2px;
+    background:linear-gradient(90deg,var(--navy),var(--green));opacity:.25;z-index:0;}
+  .step{position:relative;z-index:1;}
+  .step-num{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;
+    font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;box-shadow:0 0 0 6px #fff;}
+  .step h3{font-size:17.5px;font-weight:600;margin:0 0 8px;}
+  .step p{margin:0;font-size:14.5px;color:var(--text-muted);}
+  .faq-title{font-size:clamp(21px,2.6vw,25px);font-weight:700;margin:0 0 20px;}
+  .faq{max-width:860px;}
+  .faq details{border:1px solid var(--border);border-radius:var(--radius);background:#fff;margin-bottom:12px;
+    transition:border-color .25s ease, box-shadow .25s ease;}
+  .faq details[open]{border-color:var(--green);box-shadow:0 14px 30px -22px rgba(23,59,124,0.35);}
+  .faq summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;color:var(--navy-dark);}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:var(--radius);}
+  .faq .q-plus{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--border);color:var(--green-dark);
+    display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;line-height:1;
+    transition:transform .3s ease, background .3s ease, color .3s ease, border-color .3s ease;}
+  .faq details[open] .q-plus{transform:rotate(45deg);background:var(--green);color:#fff;border-color:var(--green);}
+  .faq .a{padding:0 22px 20px;font-size:15px;color:var(--text);}
+  .faq .a p{margin:0;}
+  @media (max-width: 1000px){
+    .steps{grid-template-columns:repeat(2,1fr);row-gap:32px;}
+    .steps::before{display:none;}
+  }
+  @media (max-width: 720px){
+    .steps{grid-template-columns:1fr;margin-bottom:48px;}
+    .faq summary{font-size:15px;padding:16px 18px;}
+    .faq .a{padding:0 18px 18px;}
+  }
+
   .contact-wrap{display:flex;gap:56px;}
   .contact-info{flex:1;}
   .contact-info p{color:var(--text-muted);margin:0 0 28px;max-width:380px;}
@@ -405,6 +496,7 @@
     <div class="nav-links" id="navLinks">
       <a href="#o-mnie">O mnie</a>
       <a href="#uslugi">Usługi</a>
+      <a href="#wspolpraca">Współpraca</a>
       <a href="#kontakt">Kontakt</a>
       <a href="#kontakt" class="nav-cta">Napisz do mnie</a>
       <div class="lang-switch" aria-label="Wybór języka">
@@ -584,7 +676,31 @@
     </div>
   </section>
 
-  <section class="block" id="kontakt">
+  <section class="block" id="wspolpraca">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Współpraca</span>
+        <h2>Jak wygląda współpraca</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3>Kontakt</h3><p>Piszesz lub dzwonisz i krótko opisujesz sprawę. Odpowiadam zwykle w ciągu 1–2 dni roboczych, a w sprawach pilnych szybciej.</p></div>
+        <div class="step"><div class="step-num">2</div><h3>Rozmowa i analiza</h3><p>Omawiamy sytuację, przeglądam dokumenty i oceniam szanse. Pierwsza rozmowa jest najczęściej bezpłatna.</p></div>
+        <div class="step"><div class="step-num">3</div><h3>Wycena i umowa</h3><p>Przedstawiam zakres działań i sposób rozliczenia. Pracę zaczynam dopiero wtedy, gdy zaakceptujesz warunki.</p></div>
+        <div class="step"><div class="step-num">4</div><h3>Prowadzenie sprawy</h3><p>Działam w Twoim imieniu i na bieżąco informuję o postępach oraz kolejnych krokach.</p></div>
+      </div>
+      <h3 class="faq-title">Najczęstsze pytania</h3>
+      <div class="faq">
+          <details><summary>Ile kosztuje pomoc prawna?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>To zależy od sprawy. Stosuję wynagrodzenie ryczałtowe, stawkę godzinową albo wynagrodzenie podstawowe z dodatkiem za osiągnięty wynik (success fee). Success fee obliczam w czytelny sposób, określony w umowie, więc z góry wiesz, ile zapłacisz w danym scenariuszu. Wycenę zawsze znasz przed rozpoczęciem pracy.</p></div></details>
+          <details><summary>Czy pierwsza rozmowa jest płatna?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>Najczęściej nie. Jeśli wymaga na przykład wcześniejszej analizy obszernej dokumentacji, informuję o stawce z góry, zanim cokolwiek zrobię.</p></div></details>
+          <details><summary>Gdzie odbywają się spotkania?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>W kancelarii, u klienta albo online, w zależności od tego, co dla Ciebie wygodniejsze. Wiele spraw można prowadzić w całości zdalnie.</p></div></details>
+          <details><summary>Czy możliwa jest współpraca poza Wrocławiem?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>Tak. Prowadzę sprawy przed sądami i urzędami w całej Polsce.</p></div></details>
+          <details><summary>Mam termin za kilka dni. Czy to nie za późno?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>Przyjmuję sprawy pilne, np. gdy trzeba szybko złożyć apelację, sprzeciw od nakazu zapłaty czy odpowiedź na pozew. Zadzwoń możliwie od razu po otrzymaniu pisma. Każdy dzień ma wtedy znaczenie.</p></div></details>
+          <details><summary>Czy wynik sprawy jest gwarantowany?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>Nie. Zabraniają tego zasady etyki zawodowej, a rzetelność nie pozwala obiecywać rozstrzygnięcia, które ostatecznie zależy od sądu. Gwarantuję natomiast pełne zaangażowanie, uczciwą ocenę szans i jasną informację o ryzyku.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block soft" id="kontakt">
     <div class="wrap">
       <div class="block-head">
         <span class="eyebrow">Kontakt</span>
