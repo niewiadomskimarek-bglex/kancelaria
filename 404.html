@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nie znaleziono strony · Page not found | BizGate-Lex</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#173B7C; --navy-dark:#0E2752; --green:#2EA45B; --green-dark:#1F7A41;
+    --text:#1B2430; --text-muted:#5C6675; --border:#E3E9EC; --bg-soft:#F4F8F7;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{margin:0;font-family:'Inter',sans-serif;color:var(--text);background:#fff;line-height:1.6;
+    -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;}
+  a{color:inherit;text-decoration:none;}
+  header{border-bottom:1px solid var(--border);}
+  .nav{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;}
+  .nav-logo{display:flex;align-items:center;gap:10px;}
+  .nav-logo img{height:38px;width:auto;}
+  .nav-logo span{font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:var(--navy-dark);}
+  .nav-logo span b{font-weight:600;color:var(--green-dark);}
+  .divider{height:6px;background:linear-gradient(90deg,var(--navy) 0 46%, var(--green) 46% 100%);}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:64px 24px 72px;
+    background:
+      radial-gradient(560px 360px at 88% -10%, rgba(46,164,91,0.10), transparent 70%),
+      radial-gradient(640px 420px at -10% 110%, rgba(23,59,124,0.08), transparent 70%);}
+  .box{max-width:760px;width:100%;text-align:center;}
+  .code{font-family:'Poppins',sans-serif;font-weight:700;line-height:1;margin:0 0 28px;
+    font-size:clamp(96px,18vw,168px);letter-spacing:-0.02em;
+    background:linear-gradient(90deg,var(--navy) 0%, var(--navy) 40%, var(--green) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .langs{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left;}
+  .lang{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;}
+  .lang .tag{font-family:'Poppins',sans-serif;font-weight:600;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--green-dark);margin:0 0 8px;font-size:12px;}
+  h1,h2{font-family:'Poppins',sans-serif;color:var(--navy-dark);font-size:21px;line-height:1.25;margin:0 0 10px;font-weight:700;}
+  .lang p{margin:0 0 20px;font-size:15px;color:var(--text-muted);}
+  .btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;
+    padding:12px 22px;border-radius:999px;font-weight:600;font-size:14.5px;background:var(--green);color:#fff;
+    transition:background .2s ease, transform .15s ease;}
+  .btn:hover{background:var(--green-dark);transform:translateY(-1px);}
+  .lang.en .btn{background:var(--navy);}
+  .lang.en .btn:hover{background:var(--navy-dark);}
+  .contact{margin:28px 0 0;font-size:14.5px;color:var(--text-muted);}
+  .contact a{color:var(--navy);font-weight:600;}
+  .contact a:hover{text-decoration:underline;}
+  footer{background:var(--navy-dark);color:rgba(255,255,255,0.6);font-size:13px;text-align:center;padding:22px 24px;}
+  @media (max-width: 640px){
+    .langs{grid-template-columns:1fr;}
+    main{padding:40px 16px 56px;}
+    .code{margin-bottom:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="/" class="nav-logo"><img src="/logo.png" alt="BizGate-Lex logo"><span>BizGate<b>-Lex</b></span></a>
+  </nav>
+</header>
+<div class="divider"></div>
+
+<main>
+  <div class="box">
+    <p class="code" aria-hidden="true">404</p>
+    <div class="langs">
+      <section class="lang pl" lang="pl">
+        <p class="tag">Polski</p>
+        <h1>Nie znaleziono strony</h1>
+        <p>Strona, której szukasz, nie istnieje lub została przeniesiona. Sprawdź adres albo przejdź na stronę główną.</p>
+        <a href="/" class="btn">Strona główna</a>
+      </section>
+      <section class="lang en" lang="en">
+        <p class="tag">English</p>
+        <h2>Page not found</h2>
+        <p>The page you are looking for does not exist or has been moved. Check the address or go to the home page.</p>
+        <a href="/en/" class="btn">Home page</a>
+      </section>
+    </div>
+    <p class="contact">
+      <a href="tel:+48501089189">+48 501 089 189</a> · <a href="mailto:m.niewiadomski@bizgate-lex.pl">m.niewiadomski@bizgate-lex.pl</a>
+    </p>
+  </div>
+</main>
+
+<footer>© 2026 BizGate-Lex Kancelaria Radcy Prawnego Marek Niewiadomski</footer>
+
+</body>
+</html>
