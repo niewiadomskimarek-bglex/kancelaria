@@ -222,25 +222,83 @@
   .stat .num{font-family:'Poppins',sans-serif;font-weight:700;font-size:26px;color:var(--navy);}
   .stat .label{font-size:13.5px;color:var(--text-muted);margin-top:4px;}
 
-  .services-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
-  }
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start;}
+  .svc{position:relative;}
   .service-card{
-    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
-    padding:28px 24px;transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    position:relative;background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px 24px;cursor:pointer;outline:none;
+    transition:border-color .3s ease, box-shadow .3s ease;
   }
-  .service-card:hover{
-    border-color:var(--green);transform:translateY(-3px);
-    box-shadow:0 14px 30px -18px rgba(23,59,124,0.28);
-  }
+  .service-card:focus-visible{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,164,91,0.25);}
   .service-card .ico{
     width:42px;height:42px;border-radius:11px;
     background:rgba(46,164,91,0.12);color:var(--green-dark);
     display:flex;align-items:center;justify-content:center;
     font-family:'Poppins',sans-serif;font-weight:700;margin-bottom:16px;
   }
-  .service-card h3{font-size:17.5px;font-weight:600;margin-bottom:8px;}
+  .service-card h3{font-size:17.5px;font-weight:600;margin:0 30px 8px 0;}
   .service-card p{margin:0;font-size:14.5px;color:var(--text-muted);}
+  .svc-plus{
+    position:absolute;top:20px;right:20px;width:28px;height:28px;border-radius:50%;
+    border:1px solid var(--border);color:var(--green-dark);background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;line-height:1;font-weight:500;
+    transition:transform .35s ease, background .3s ease, color .3s ease, border-color .3s ease;
+  }
+  .svc-short,.svc-more{display:grid;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1), opacity .3s ease;}
+  .svc-short>div,.svc-more>div{overflow:hidden;min-height:0;}
+  .svc-short{grid-template-rows:1fr;opacity:1;}
+  .svc-more{grid-template-rows:0fr;opacity:0;}
+  .svc-lead{color:var(--navy-dark) !important;font-weight:500;font-size:15px !important;margin:4px 0 12px !important;}
+  .svc-more ul{margin:0 0 16px;padding-left:18px;}
+  .svc-more li{font-size:14.5px;color:var(--text);margin-bottom:6px;line-height:1.5;}
+  .svc-more li::marker{color:var(--green);}
+  .svc-cta-box{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:14px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .svc-cta-box p{font-size:13.5px !important;margin:0;flex:1 1 220px;}
+  .svc-cta{display:inline-block;font-weight:600;font-size:14px;color:#fff;background:var(--green);
+    padding:9px 16px;border-radius:999px;white-space:nowrap;transition:background .2s ease;}
+  .svc-cta:hover{background:var(--green-dark);}
+
+  /* stan rozwinięty — wspólny */
+  .svc.open .svc-short{grid-template-rows:0fr;opacity:0;}
+  .svc.open .svc-more{grid-template-rows:1fr;opacity:1;}
+  .svc.open .service-card{border-color:var(--green);}
+  .svc.open .svc-plus{transform:rotate(45deg);background:var(--green);color:#fff;border-color:var(--green);}
+
+  /* komputer: kafelek powiększa się 2x2 i wysuwa nad sąsiednie */
+  @media (min-width: 881px) and (hover: hover) and (pointer: fine){
+    .services-grid{grid-auto-rows:300px;align-items:stretch;}
+    .svc .service-card{
+      position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:1;
+      transition:width .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1),
+        transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .3s ease, z-index 0s linear .45s;
+    }
+    .svc:nth-child(4n+3) .service-card,.svc:nth-child(4n+4) .service-card{left:auto;right:0;}
+    .svc:nth-child(n+5) .service-card{top:auto;bottom:0;}
+    .svc:hover .service-card,.svc:focus-within .service-card{
+      width:calc(200% + 20px);height:calc(200% + 20px);z-index:30;
+      transform:translateY(-8px);border-color:var(--green);
+      box-shadow:0 44px 90px -28px rgba(14,39,82,0.5), 0 0 0 1px rgba(46,164,91,0.15);
+      transition:width .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1),
+        transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .3s ease, z-index 0s;
+    }
+    .svc:hover .svc-short,.svc:focus-within .svc-short{grid-template-rows:0fr;opacity:0;}
+    .svc:hover .svc-more,.svc:focus-within .svc-more{grid-template-rows:1fr;opacity:1;transition-delay:.12s;}
+    .svc:hover .svc-plus,.svc:focus-within .svc-plus{transform:rotate(45deg);background:var(--green);color:#fff;border-color:var(--green);}
+    .svc:hover h3,.svc:focus-within h3{font-size:21px;transition:font-size .3s ease;}
+    .svc .service-card{display:flex;flex-direction:column;}
+    .svc .svc-more{flex:1 1 auto;}
+    .svc .svc-more>div{display:flex;flex-direction:column;}
+    .svc .svc-cta-box{margin-top:auto;}
+    .svc:hover .svc-lead,.svc:focus-within .svc-lead{font-size:16px !important;}
+    .svc:hover .svc-more li,.svc:focus-within .svc-more li{font-size:15px;margin-bottom:9px;}
+    .service-card h3{transition:font-size .3s ease;}
+  }
+  /* duży ekran dotykowy: dwie kolumny, rozwijanie w miejscu */
+  @media (min-width: 881px) and (hover: none){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+  }
 
   .contact-wrap{display:flex;gap:56px;}
   .contact-info{flex:1;}
@@ -409,45 +467,109 @@
         <h2>Zakres spraw, w których pomagam</h2>
       </div>
       <div class="services-grid">
-        <div class="service-card">
-          <div class="ico">01</div>
-          <h3>Prawo cywilne</h3>
-          <p>Spory sądowe, roszczenia odszkodowawcze, umowy cywilnoprawne i ich negocjowanie.</p>
+        <div class="svc">
+          <article class="service-card" tabindex="0" aria-expanded="false">
+            <span class="svc-plus" aria-hidden="true">+</span>
+            <div class="ico">01</div>
+            <h3>Prawo cywilne</h3>
+            <div class="svc-short"><div><p>Spory sądowe, roszczenia odszkodowawcze, umowy cywilnoprawne i ich negocjowanie.</p></div></div>
+            <div class="svc-more"><div>
+              <p class="svc-lead">Prowadzę spory cywilne na etapie przedsądowym i przed sądami wszystkich instancji.</p>
+              <ul><li>dochodzenie zapłaty i obrona przed roszczeniami, sprzeciwy od nakazów zapłaty</li><li>umowy najmu, dzierżawy i sprzedaży, w tym rękojmia</li><li>dział spadku i zniesienie współwłasności</li><li>spory sąsiedzkie, immisje, służebności, w tym przesyłu</li><li>postępowanie egzekucyjne i skargi na czynności komornika</li></ul>
+              <div class="svc-cta-box"><p>Masz sprawę z tego obszaru? Opisz ją krótko — odpowiadam zwykle w ciągu 1–2 dni roboczych.</p><a href="#kontakt" class="svc-cta">Napisz do mnie →</a></div>
+            </div></div>
+          </article>
         </div>
-        <div class="service-card">
-          <div class="ico">02</div>
-          <h3>Prawo gospodarcze i handlowe</h3>
-          <p>Bieżąca obsługa spółek, umowy handlowe, handel międzynarodowy — przewozy CMR, reguły Incoterms.</p>
+        <div class="svc">
+          <article class="service-card" tabindex="0" aria-expanded="false">
+            <span class="svc-plus" aria-hidden="true">+</span>
+            <div class="ico">02</div>
+            <h3>Prawo gospodarcze i handlowe</h3>
+            <div class="svc-short"><div><p>Bieżąca obsługa spółek, umowy handlowe, handel międzynarodowy — przewozy CMR, reguły Incoterms.</p></div></div>
+            <div class="svc-more"><div>
+              <p class="svc-lead">Wspieram firmy w bieżącej działalności i w kontaktach z kontrahentami, także zagranicznymi.</p>
+              <ul><li>przygotowanie i opiniowanie umów handlowych, dystrybucyjnych i serwisowych</li><li>negocjowanie warunków, kary umowne, rozwiązywanie umów</li><li>handel międzynarodowy: reguły Incoterms, przewozy w reżimie CMR, odpowiedzialność przewoźnika</li><li>spory z kontrahentami i windykacja należności</li></ul>
+              <div class="svc-cta-box"><p>Masz sprawę z tego obszaru? Opisz ją krótko — odpowiadam zwykle w ciągu 1–2 dni roboczych.</p><a href="#kontakt" class="svc-cta">Napisz do mnie →</a></div>
+            </div></div>
+          </article>
         </div>
-        <div class="service-card">
-          <div class="ico">03</div>
-          <h3>Prawo pracy</h3>
-          <p>Spory pracownicze, umowy o pracę, regulaminy, reprezentacja przed sądem pracy.</p>
+        <div class="svc">
+          <article class="service-card" tabindex="0" aria-expanded="false">
+            <span class="svc-plus" aria-hidden="true">+</span>
+            <div class="ico">03</div>
+            <h3>Prawo pracy i ubezpieczeń społecznych</h3>
+            <div class="svc-short"><div><p>Spory pracownicze, umowy o pracę, regulaminy, odwołania od decyzji ZUS.</p></div></div>
+            <div class="svc-more"><div>
+              <p class="svc-lead">Doradzam pracodawcom i reprezentuję pracowników.</p>
+              <ul><li>rozwiązywanie umów o pracę, w tym w trybie dyscyplinarnym, i spory o ich zasadność</li><li>regulaminy, polityki antymobbingowe, porozumienia płacowe</li><li>kary porządkowe, czas pracy, współpraca ze związkami zawodowymi</li><li>odwołania od decyzji ZUS</li><li>reprezentacja przed sądem pracy</li></ul>
+              <div class="svc-cta-box"><p>Masz sprawę z tego obszaru? Opisz ją krótko — odpowiadam zwykle w ciągu 1–2 dni roboczych.</p><a href="#kontakt" class="svc-cta">Napisz do mnie →</a></div>
+            </div></div>
+          </article>
         </div>
-        <div class="service-card">
-          <div class="ico">04</div>
-          <h3>Ubezpieczenia</h3>
-          <p>Odmowy i zaniżone wypłaty odszkodowań, polisy inwestycyjne (UFK), spory z ubezpieczycielami.</p>
+        <div class="svc">
+          <article class="service-card" tabindex="0" aria-expanded="false">
+            <span class="svc-plus" aria-hidden="true">+</span>
+            <div class="ico">04</div>
+            <h3>Ubezpieczenia</h3>
+            <div class="svc-short"><div><p>Odmowy i zaniżone wypłaty odszkodowań, polisy inwestycyjne (UFK), spory z ubezpieczycielami.</p></div></div>
+            <div class="svc-more"><div>
+              <p class="svc-lead">Pomagam, gdy ubezpieczyciel odmawia wypłaty albo wypłaca za mało.</p>
+              <ul><li>odszkodowania z OC i AC, w tym szkody kradzieżowe i GAP</li><li>świadczenia z ubezpieczeń na życie i grupowych</li><li>polisy inwestycyjne (UFK): odzyskanie wpłaconych środków i opłat likwidacyjnych</li><li>roszczenia przewoźników i przedsiębiorców, np. utracone korzyści za przestój pojazdu</li></ul>
+              <div class="svc-cta-box"><p>Masz sprawę z tego obszaru? Opisz ją krótko — odpowiadam zwykle w ciągu 1–2 dni roboczych.</p><a href="#kontakt" class="svc-cta">Napisz do mnie →</a></div>
+            </div></div>
+          </article>
         </div>
-        <div class="service-card">
-          <div class="ico">05</div>
-          <h3>Prawo rodzinne</h3>
-          <p>Rozwody, podział majątku, kwestie opiekuńcze i alimentacyjne.</p>
+        <div class="svc">
+          <article class="service-card" tabindex="0" aria-expanded="false">
+            <span class="svc-plus" aria-hidden="true">+</span>
+            <div class="ico">05</div>
+            <h3>Prawo rodzinne</h3>
+            <div class="svc-short"><div><p>Rozwody, podział majątku, kwestie opiekuńcze i alimentacyjne.</p></div></div>
+            <div class="svc-more"><div>
+              <p class="svc-lead">Prowadzę sprawy rodzinne rzeczowo i z dbałością o interes dzieci.</p>
+              <ul><li>rozwody i separacje</li><li>alimenty: ustalenie, podwyższenie, obniżenie</li><li>władza rodzicielska i kontakty z dzieckiem</li><li>podział majątku wspólnego</li></ul>
+              <div class="svc-cta-box"><p>Masz sprawę z tego obszaru? Opisz ją krótko — odpowiadam zwykle w ciągu 1–2 dni roboczych.</p><a href="#kontakt" class="svc-cta">Napisz do mnie →</a></div>
+            </div></div>
+          </article>
         </div>
-        <div class="service-card">
-          <div class="ico">06</div>
-          <h3>Prawo upadłościowe</h3>
-          <p>Postępowania upadłościowe i restrukturyzacyjne dla firm i konsumentów.</p>
+        <div class="svc">
+          <article class="service-card" tabindex="0" aria-expanded="false">
+            <span class="svc-plus" aria-hidden="true">+</span>
+            <div class="ico">06</div>
+            <h3>Prawo upadłościowe i restrukturyzacyjne</h3>
+            <div class="svc-short"><div><p>Postępowania upadłościowe i restrukturyzacyjne dla firm i konsumentów.</p></div></div>
+            <div class="svc-more"><div>
+              <p class="svc-lead">Wspieram zarówno dłużników, jak i wierzycieli.</p>
+              <ul><li>wnioski o upadłość firm i konsumentów</li><li>postępowania restrukturyzacyjne</li><li>zgłaszanie wierzytelności i ochrona interesów wierzyciela w postępowaniu</li><li>obsługa przez Krajowy Rejestr Zadłużonych</li></ul>
+              <div class="svc-cta-box"><p>Masz sprawę z tego obszaru? Opisz ją krótko — odpowiadam zwykle w ciągu 1–2 dni roboczych.</p><a href="#kontakt" class="svc-cta">Napisz do mnie →</a></div>
+            </div></div>
+          </article>
         </div>
-        <div class="service-card">
-          <div class="ico">07</div>
-          <h3>Kredyty walutowe, WIBOR, SKD</h3>
-          <p>Kredyty frankowe i inne walutowe, kredyty oparte na WIBOR, sankcja kredytu darmowego.</p>
+        <div class="svc">
+          <article class="service-card" tabindex="0" aria-expanded="false">
+            <span class="svc-plus" aria-hidden="true">+</span>
+            <div class="ico">07</div>
+            <h3>Kredyty walutowe, WIBOR, SKD</h3>
+            <div class="svc-short"><div><p>Kredyty frankowe i inne walutowe, kredyty oparte na WIBOR, sankcja kredytu darmowego.</p></div></div>
+            <div class="svc-more"><div>
+              <p class="svc-lead">Analizuję umowy kredytowe i reprezentuję kredytobiorców w sporach z bankami.</p>
+              <ul><li>kredyty frankowe i inne walutowe: nieważność umowy, rozliczenia z bankiem</li><li>kredyty oparte na WIBOR: analiza umowy i ocena szans</li><li>sankcja kredytu darmowego (SKD): zwrot odsetek i prowizji, także przy kredytach już spłaconych</li><li>obrona w sprawach wytoczonych przez banki i fundusze sekurytyzacyjne</li></ul>
+              <div class="svc-cta-box"><p>Masz sprawę z tego obszaru? Opisz ją krótko — odpowiadam zwykle w ciągu 1–2 dni roboczych.</p><a href="#kontakt" class="svc-cta">Napisz do mnie →</a></div>
+            </div></div>
+          </article>
         </div>
-        <div class="service-card">
-          <div class="ico">08</div>
-          <h3>Compliance</h3>
-          <p>Zgodność działalności firmy z przepisami — RODO, polityki i procedury wewnętrzne, regulacje sektorowe.</p>
+        <div class="svc">
+          <article class="service-card" tabindex="0" aria-expanded="false">
+            <span class="svc-plus" aria-hidden="true">+</span>
+            <div class="ico">08</div>
+            <h3>Compliance</h3>
+            <div class="svc-short"><div><p>Zgodność działalności firmy z przepisami — RODO, cyberbezpieczeństwo, AI Act, procedury wewnętrzne.</p></div></div>
+            <div class="svc-more"><div>
+              <p class="svc-lead">Pomagam firmom działać zgodnie z przepisami i przygotować się na kontrolę.</p>
+              <ul><li>RODO: dokumentacja, umowy powierzenia, obsługa naruszeń i zgłoszeń do UODO</li><li>cyberbezpieczeństwo: obowiązki z NIS2 i ustawy o krajowym systemie cyberbezpieczeństwa</li><li>AI Act: przygotowanie firm do obowiązków związanych z systemami sztucznej inteligencji</li><li>biometria i monitoring pracowników</li><li>polityki i procedury wewnętrzne, w tym ochrona sygnalistów</li></ul>
+              <div class="svc-cta-box"><p>Masz sprawę z tego obszaru? Opisz ją krótko — odpowiadam zwykle w ciągu 1–2 dni roboczych.</p><a href="#kontakt" class="svc-cta">Napisz do mnie →</a></div>
+            </div></div>
+          </article>
         </div>
       </div>
     </div>
@@ -535,6 +657,19 @@
   });
   navLinks.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  const overlayMode = window.matchMedia('(min-width: 881px) and (hover: hover) and (pointer: fine)');
+  document.querySelectorAll('.svc').forEach(svc => {
+    const card = svc.querySelector('.service-card');
+    const toggle = () => {
+      if (overlayMode.matches) return;
+      const open = !svc.classList.contains('open');
+      document.querySelectorAll('.svc.open').forEach(o => { o.classList.remove('open'); o.querySelector('.service-card').setAttribute('aria-expanded','false'); });
+      if (open) { svc.classList.add('open'); card.setAttribute('aria-expanded','true'); }
+    };
+    card.addEventListener('click', e => { if (e.target.closest('a')) return; toggle(); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { if (e.target.closest('a')) return; e.preventDefault(); toggle(); } });
   });
 
   const form = document.getElementById('contactForm');
