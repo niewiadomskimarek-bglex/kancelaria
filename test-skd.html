@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test: sankcja kredytu darmowego (SKD) — sprawdź w minutę | BizGate-Lex</title>
+<meta name="description" content="Odpowiedz na 5 pytań i sprawdź, czy Twoja umowa kredytu lub pożyczki nadaje się do analizy pod kątem sankcji kredytu darmowego (SKD). Radca prawny Marek Niewiadomski, BizGate-Lex.">
+<link rel="canonical" href="https://bizgate-lex.pl/test-skd.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Czy bank może być Ci winien pieniądze? Test SKD w minutę">
+<meta property="og:description" content="5 pytań o Twój kredyt lub pożyczkę. Sprawdź, czy umowa nadaje się do analizy pod kątem sankcji kredytu darmowego.">
+<meta property="og:url" content="https://bizgate-lex.pl/test-skd.html">
+<meta property="og:image" content="https://bizgate-lex.pl/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root{
+    --navy:#173B7C; --navy-dark:#0E2752; --green:#2EA45B; --green-dark:#1F7A41;
+    --text:#1B2430; --text-muted:#5C6675; --border:#E3E9EC; --bg-soft:#F4F8F7;
+    --amber:#B7791F; --amber-bg:#FDF6E7; --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Inter',sans-serif;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  header{border-bottom:1px solid var(--border);background:#fff;}
+  .nav{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .nav-logo{display:flex;align-items:center;gap:10px;}
+  .nav-logo img{height:38px;width:auto;}
+  .nav-logo span{font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:var(--navy-dark);}
+  .nav-logo span b{font-weight:600;color:var(--green-dark);}
+  .back{font-size:14px;font-weight:500;color:var(--navy);}
+  .back:hover{text-decoration:underline;}
+  .divider{height:6px;background:linear-gradient(90deg,var(--navy) 0 46%, var(--green) 46% 100%);}
+  main{padding:56px 24px 80px;
+    background:
+      radial-gradient(560px 360px at 88% -10%, rgba(46,164,91,0.10), transparent 70%),
+      radial-gradient(640px 420px at -10% 110%, rgba(23,59,124,0.08), transparent 70%);}
+  .wrap{max-width:760px;margin:0 auto;}
+  .eyebrow{font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;letter-spacing:0.22em;text-transform:uppercase;color:var(--green-dark);}
+  h1{font-family:'Poppins',sans-serif;color:var(--navy-dark);font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:10px 0 14px;}
+  .lead{font-size:17px;color:var(--text-muted);margin:0 0 32px;}
+
+  .card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:30px 32px;
+    box-shadow:0 24px 60px -30px rgba(15,39,82,0.28);}
+  .progress{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .progress-bar{flex:1;height:6px;border-radius:99px;background:var(--bg-soft);overflow:hidden;}
+  .progress-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--green));border-radius:99px;transition:width .35s ease;}
+  .progress-label{font-size:13px;color:var(--text-muted);font-weight:500;white-space:nowrap;}
+  .q{font-family:'Poppins',sans-serif;color:var(--navy-dark);font-size:21px;line-height:1.3;margin:0 0 20px;font-weight:600;}
+  .opts{display:grid;gap:12px;}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:15px 18px;
+    font-family:'Inter',sans-serif;font-size:16px;color:var(--text);
+    transition:border-color .2s ease, background .2s ease, transform .15s ease;}
+  .opt:hover{border-color:var(--green);background:rgba(46,164,91,0.05);}
+  .opt:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+  .opt:active{transform:scale(.99);}
+  .opt .dot{flex-shrink:0;width:20px;height:20px;border-radius:50%;border:2px solid var(--border);transition:border-color .2s ease;}
+  .opt:hover .dot{border-color:var(--green);}
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:22px;min-height:24px;}
+  .link-btn{background:none;border:none;padding:0;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--navy);}
+  .link-btn:hover{text-decoration:underline;}
+
+  .result-badge{display:inline-flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-weight:600;font-size:12.5px;
+    letter-spacing:0.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px;}
+  .r-pos .result-badge{background:rgba(46,164,91,0.12);color:var(--green-dark);}
+  .r-mid .result-badge{background:rgba(23,59,124,0.08);color:var(--navy);}
+  .r-stop .result-badge{background:var(--bg-soft);color:var(--text-muted);}
+  .result h2{font-family:'Poppins',sans-serif;color:var(--navy-dark);font-size:24px;line-height:1.25;margin:0 0 12px;}
+  .result p{margin:0 0 14px;font-size:16px;}
+  .urgent{background:var(--amber-bg);border:1px solid #F1D9A6;border-left:4px solid var(--amber);border-radius:10px;padding:14px 16px;margin:18px 0;}
+  .urgent strong{display:block;color:#7A4E0C;font-family:'Poppins',sans-serif;font-size:15px;margin-bottom:4px;}
+  .urgent p{margin:0;font-size:15px;color:#5E3E0B;}
+  .docs{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:18px 0 22px;}
+  .docs strong{display:block;font-family:'Poppins',sans-serif;color:var(--navy-dark);font-size:15px;margin-bottom:6px;}
+  .docs ul{margin:0;padding-left:18px;}
+  .docs li{font-size:15px;margin-bottom:3px;}
+  .docs li::marker{color:var(--green);}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;
+    font-weight:600;font-size:15px;border:2px solid transparent;cursor:pointer;transition:background .2s ease, color .2s ease, transform .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--green);color:#fff;}
+  .btn-primary:hover{background:var(--green-dark);}
+  .btn-ghost{border-color:var(--navy);color:var(--navy);background:#fff;}
+  .btn-ghost:hover{background:var(--navy);color:#fff;}
+  .restart{margin-top:20px;}
+
+  .about-skd{margin-top:44px;}
+  .about-skd h2{font-family:'Poppins',sans-serif;color:var(--navy-dark);font-size:21px;margin:0 0 10px;}
+  .about-skd p{color:var(--text-muted);font-size:15.5px;margin:0 0 12px;}
+  .disclaimer{margin-top:28px;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:16px;}
+
+  footer{background:var(--navy-dark);color:rgba(255,255,255,0.6);font-size:13px;text-align:center;padding:22px 24px;}
+  footer a{color:rgba(255,255,255,0.8);text-decoration:underline;}
+  .call-fab{display:none;}
+  @media (max-width: 720px){
+    main{padding:36px 16px 110px;}
+    .card{padding:22px 18px;}
+    .q{font-size:19px;}
+    .back{font-size:13px;}
+    .call-fab{display:flex;align-items:center;justify-content:center;gap:10px;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;
+      background:var(--green);color:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;padding:15px 20px;border-radius:999px;
+      box-shadow:0 10px 28px -8px rgba(15,39,82,0.45);}
+    .call-fab svg{width:20px;height:20px;}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="/" class="nav-logo"><img src="/logo.png" alt="BizGate-Lex logo"><span>BizGate<b>-Lex</b></span></a>
+    <a href="/#uslugi" class="back">← Strona główna</a>
+  </nav>
+</header>
+<div class="divider"></div>
+
+<main>
+  <div class="wrap">
+    <span class="eyebrow">Test SKD</span>
+    <h1>Sprawdź w minutę, czy bank może być Ci winien pieniądze</h1>
+    <p class="lead">Sankcja kredytu darmowego (SKD) pozwala odzyskać odsetki i prowizje zapłacone bankowi, jeśli umowa kredytu konsumenckiego zawierała błędy. Odpowiedz na 5 pytań, a powiem Ci, czy Twoja umowa nadaje się do sprawdzenia.</p>
+
+    <div class="card" id="quiz" aria-live="polite"></div>
+
+    <section class="about-skd">
+      <h2>Czym jest sankcja kredytu darmowego?</h2>
+      <p>Jeśli bank lub firma pożyczkowa naruszy określone obowiązki informacyjne przy zawieraniu umowy kredytu konsumenckiego, kredytobiorca może złożyć oświadczenie o skorzystaniu z SKD. Wtedy zwraca tylko pożyczony kapitał, bez odsetek i innych kosztów kredytu. Zapłacone już odsetki i prowizje podlegają zwrotowi.</p>
+      <p>Najczęstsze nieprawidłowości dotyczą sposobu wyliczenia kosztów, np. naliczania odsetek od kredytowanej prowizji, błędnie podanej rzeczywistej rocznej stopy oprocentowania (RRSO) albo niejasnych zasad zmiany oprocentowania i opłat. Prawo do SKD wygasa po roku od wykonania umowy.</p>
+    </section>
+
+    <p class="disclaimer">Test ma charakter wyłącznie orientacyjny i nie stanowi porady prawnej. Ostateczna ocena możliwości skorzystania z sankcji kredytu darmowego wymaga analizy umowy. Odpowiedzi nie są nigdzie zapisywane ani wysyłane — test działa wyłącznie w Twojej przeglądarce.</p>
+  </div>
+</main>
+
+<footer>© 2026 BizGate-Lex Kancelaria Radcy Prawnego Marek Niewiadomski · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></footer>
+
+<a href="tel:+48501089189" class="call-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Zadzwoń: 501 089 189</a>
+
+<script>
+(function(){
+  const Q = [
+    { q:'Jakiego kredytu dotyczy sprawa?', o:[
+      {t:'Kredyt lub pożyczka gotówkowa'},
+      {t:'Kredyt ratalny na zakup (np. sprzętu, samochodu)'},
+      {t:'Karta kredytowa lub limit w koncie'},
+      {t:'Kredyt hipoteczny', stop:'hipo'} ]},
+    { q:'Czy zaciągnąłeś kredyt jako osoba prywatna, a nie na potrzeby firmy?', o:[
+      {t:'Tak, prywatnie'},
+      {t:'Nie, na działalność gospodarczą', stop:'firma'} ]},
+    { q:'Czy kwota kredytu nie przekraczała ok. 255 000 zł?', o:[
+      {t:'Tak, była niższa'},
+      {t:'Nie, była wyższa', stop:'kwota'},
+      {t:'Nie pamiętam'} ]},
+    { q:'Jaki jest stan spłaty?', o:[
+      {t:'Nadal spłacam'},
+      {t:'Spłaciłem w ciągu ostatniego roku', urgent:true},
+      {t:'Spłaciłem ponad rok temu', stop:'czas'} ]},
+    { q:'Czy do kwoty kredytu doliczono prowizję lub ubezpieczenie?', o:[
+      {t:'Tak', result:'A'},
+      {t:'Nie', result:'B'},
+      {t:'Nie wiem', result:'B'} ]}
+  ];
+  const STOP = {
+    hipo:{title:'SKD co do zasady nie dotyczy kredytów hipotecznych',
+      text:'Sankcja kredytu darmowego wynika z ustawy o kredycie konsumenckim, która nie obejmuje typowych kredytów hipotecznych. Jeśli masz kredyt we frankach, w innej walucie albo oparty na WIBOR, Twoja sprawa może mieć inną podstawę — napisz do mnie, a ocenię to indywidualnie.'},
+    firma:{title:'SKD przysługuje wyłącznie konsumentom',
+      text:'Kredyty zaciągnięte na potrzeby działalności gospodarczej nie podlegają ustawie o kredycie konsumenckim. Nie oznacza to jednak, że umowa jest w porządku — kredyty firmowe warto przeanalizować na innej podstawie prawnej.'},
+    kwota:{title:'Kredyt prawdopodobnie poza zakresem ustawy',
+      text:'Kredyty powyżej progu ok. 255 000 zł co do zasady nie podlegają ustawie o kredycie konsumenckim, a więc i sankcji kredytu darmowego. Jeśli nie masz pewności co do kwoty lub rodzaju umowy, prześlij ją do sprawdzenia.'},
+    czas:{title:'Termin na SKD prawdopodobnie już minął',
+      text:'Prawo do skorzystania z sankcji kredytu darmowego wygasa po roku od wykonania umowy, czyli zwykle od całkowitej spłaty. Jeśli nie znasz dokładnej daty spłaty, sprawdź ją w banku — o tym, czy termin jeszcze biegnie, mogą decydować pojedyncze dni.'}
+  };
+  const RES = {
+    A:{cls:'r-pos',badge:'Warto sprawdzić umowę',title:'Twoja umowa może kwalifikować się do analizy pod kątem SKD',
+      text:'Doliczenie prowizji lub ubezpieczenia do kwoty kredytu to sytuacja, w której banki i firmy pożyczkowe często popełniają błędy w wyliczeniu kosztów. Warto, żeby umowę przeanalizował prawnik.'},
+    B:{cls:'r-mid',badge:'Trudno ocenić bez umowy',title:'Na podstawie odpowiedzi nie da się tego rozstrzygnąć',
+      text:'Na podstawie samych odpowiedzi nie da się stwierdzić, czy umowa zawiera wady uzasadniające SKD. Błędy często dotyczą sposobu wyliczenia kosztów i informacji w samej umowie, a tego nie zweryfikuje żaden test. Jeśli chcesz mieć pewność, prześlij umowę do analizy.'}
+  };
+  const el = document.getElementById('quiz');
+  let step = 0, history = [], urgent = false;
+
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ctas = `<div class="ctas">
+      <a href="/#kontakt" class="btn btn-primary">Napisz do mnie →</a>
+      <a href="tel:+48501089189" class="btn btn-ghost">Zadzwoń: 501 089 189</a>
+    </div>`;
+  const docs = `<div class="docs"><strong>Co przygotować</strong><ul>
+      <li>umowę kredytu lub pożyczki</li><li>harmonogram spłat</li><li>ewentualne aneksy</li>
+      <li>jeśli kredyt jest spłacony — zaświadczenie o spłacie</li></ul></div>`;
+  const urgentBox = `<div class="urgent"><strong>Liczy się czas</strong>
+      <p>Kredyt jest już spłacony, więc biegnie roczny termin na złożenie oświadczenia o SKD. Nie odkładaj tego — skontaktuj się jak najszybciej, najlepiej telefonicznie.</p></div>`;
+  const restart = `<div class="restart"><button class="link-btn" data-act="restart">↺ Rozwiąż test od nowa</button></div>`;
+
+  function render(){
+    const item = Q[step];
+    const pct = Math.round(step / Q.length * 100);
+    el.innerHTML = `
+      <div class="progress"><div class="progress-bar"><i style="width:${pct}%"></i></div>
+        <span class="progress-label">Pytanie ${step+1} z ${Q.length}</span></div>
+      <p class="q" id="qtext">${esc(item.q)}</p>
+      <div class="opts" role="group" aria-labelledby="qtext">
+        ${item.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="dot"></span>${esc(o.t)}</button>`).join('')}
+      </div>
+      <div class="nav-row">${step>0?'<button class="link-btn" data-act="back">← Wstecz</button>':'<span></span>'}</div>`;
+  }
+  function showStop(key){
+    const s = STOP[key];
+    el.innerHTML = `<div class="result r-stop">
+      <span class="result-badge">Wynik</span>
+      <h2>${s.title}</h2><p>${s.text}</p>${ctas}${restart}</div>`;
+    focusResult();
+  }
+  function showResult(key){
+    const r = RES[key];
+    el.innerHTML = `<div class="result ${r.cls}">
+      <span class="result-badge">${r.badge}</span>
+      <h2>${r.title}</h2><p>${r.text}</p>
+      ${urgent ? urgentBox : ''}${docs}${ctas}${restart}</div>`;
+    focusResult();
+  }
+  function focusResult(){
+    const h = el.querySelector('h2'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+    const top = el.getBoundingClientRect().top + window.scrollY - 90;
+    if (window.scrollY > top) window.scrollTo({top, behavior:'smooth'});
+  }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    if (b.dataset.act === 'restart'){ step=0; history=[]; urgent=false; render(); el.querySelector('.opt').focus(); return; }
+    if (b.dataset.act === 'back'){ const prev = history.pop(); step = prev.step; urgent = prev.urgent; render(); return; }
+    const o = Q[step].o[+b.dataset.i];
+    history.push({step, urgent});
+    if (o.urgent) urgent = true;
+    if (o.stop) return showStop(o.stop);
+    if (o.result) return showResult(o.result);
+    step++; render();
+  });
+  render();
+})();
+</script>
+
+</body>
+</html>
