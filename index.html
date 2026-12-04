@@ -268,6 +268,13 @@
   .form-row textarea{min-height:110px;resize:vertical;}
   .form-row input:focus, .form-row textarea:focus{outline:2px solid var(--green);outline-offset:1px;}
   .form-note{font-size:12.5px;color:var(--text-muted);margin-top:10px;}
+  .form-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .form-hint{font-size:12.5px;color:var(--text-muted);margin:6px 0 0;}
+  .form-status{display:none;margin:14px 0 0;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:500;}
+  .form-status.ok{display:block;background:rgba(46,164,91,0.12);color:var(--green-dark);}
+  .form-status.err{display:block;background:rgba(200,40,40,0.08);color:#9b1c1c;}
+  .contact-form button[disabled]{opacity:.65;cursor:wait;}
+
 
   footer{
     background:var(--navy-dark);color:rgba(255,255,255,0.82);padding:40px 0 32px;
@@ -468,7 +475,8 @@
             <div><div class="label">Adres</div><div class="value">ul. Dicksteina 6/17<br>51-617 Wrocław</div></div>
           </div>
         </div>
-        <form class="contact-form" id="contactForm">
+        <form class="contact-form" id="contactForm" novalidate>
+          <input type="checkbox" name="botcheck" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-row">
             <label for="name">Imię i nazwisko</label>
             <input type="text" id="name" name="name" required>
@@ -480,9 +488,11 @@
           <div class="form-row">
             <label for="message">Wiadomość</label>
             <textarea id="message" name="message" required></textarea>
+            <p class="form-hint">Opisz sprawę ogólnie. Szczegóły i dokumenty omówimy już bezpośrednio.</p>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Wyślij wiadomość</button>
-          <p class="form-note">Wiadomość zostanie otwarta w Twoim programie pocztowym. Zasady przetwarzania danych opisuje <a href="polityka-prywatnosci.html">polityka prywatności</a>.</p>
+          <button type="submit" id="formBtn" class="btn btn-primary" style="width:100%;">Wyślij wiadomość</button>
+          <p class="form-note">Wysyłając formularz, przekazujesz dane w celu odpowiedzi na zapytanie. Szczegóły opisuje <a href="polityka-prywatnosci.html">polityka prywatności</a>.</p>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>
@@ -527,15 +537,41 @@
     a.addEventListener('click', () => navLinks.classList.remove('open'));
   });
 
-  document.getElementById('contactForm').addEventListener('submit', function(e){
+  const form = document.getElementById('contactForm');
+  const btn = document.getElementById('formBtn');
+  const statusBox = document.getElementById('formStatus');
+  form.addEventListener('submit', async function(e){
     e.preventDefault();
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
-    const to = 'm.niewiadomski@bizgate-lex.pl';
-    const subject = encodeURIComponent('Zapytanie ze strony Bizgate-Lex od ' + name);
-    const body = encodeURIComponent(message + '\n\nOd: ' + name + ' (' + email + ')');
-    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    if (!form.reportValidity()) return;
+    btn.disabled = true; btn.textContent = 'Wysyłanie…';
+    statusBox.className = 'form-status'; statusBox.textContent = '';
+    const data = {
+      access_key: '64634be7-2841-433b-a44d-cf5503589e1d',
+      subject: 'Zapytanie ze strony bizgate-lex.pl',
+      from_name: 'Bizgate-Lex – formularz',
+      name: form.name.value,
+      email: form.email.value,
+      message: form.message.value,
+      botcheck: form.botcheck.checked
+    };
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (json.success) {
+        form.reset();
+        statusBox.className = 'form-status ok';
+        statusBox.textContent = 'Dziękuję, wiadomość została wysłana. Odpowiem zwykle w ciągu 1–2 dni roboczych.';
+      } else { throw new Error(json.message || 'error'); }
+    } catch (err) {
+      statusBox.className = 'form-status err';
+      statusBox.textContent = 'Nie udało się wysłać wiadomości. Napisz bezpośrednio na m.niewiadomski@bizgate-lex.pl lub zadzwoń: 501 089 189.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Wyślij wiadomość';
+    }
   });
 </script>
 
