@@ -6,6 +6,8 @@
 <title>Bizgate-Lex — Kancelaria Radcy Prawnego Marek Niewiadomski | Wrocław</title>
 <meta name="description" content="Bizgate-Lex — Kancelaria Radcy Prawnego Marek Niewiadomski. Prawo cywilne, gospodarcze, pracy, rodzinne i upadłościowe. Wrocław.">
 <link rel="canonical" href="https://bizgate-lex.pl/">
+<link rel="alternate" hreflang="pl" href="https://bizgate-lex.pl/">
+<link rel="alternate" hreflang="en" href="https://bizgate-lex.pl/en/">
 
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -30,9 +32,12 @@
   "image": "https://bizgate-lex.pl/photo.jpg",
   "url": "https://bizgate-lex.pl/",
   "telephone": "+48501089189",
+  "taxID": "8981995853",
   "email": "m.niewiadomski@bizgate-lex.pl",
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "ul. Dicksteina 6/17",
+    "postalCode": "51-617",
     "addressLocality": "Wrocław",
     "addressCountry": "PL"
   },
@@ -42,7 +47,7 @@
     "name": "Marek Niewiadomski",
     "jobTitle": "Radca prawny"
   },
-  "knowsAbout": ["Prawo cywilne", "Prawo gospodarcze", "Prawo pracy", "Kredyty konsumenckie", "Prawo rodzinne", "Prawo upadłościowe"]
+  "knowsAbout": ["Prawo cywilne", "Prawo gospodarcze", "Prawo handlowe", "CMR", "Incoterms", "Prawo pracy", "Ubezpieczenia", "Polisy UFK", "Kredyty walutowe", "WIBOR", "Sankcja kredytu darmowego", "Compliance", "RODO", "Prawo rodzinne", "Prawo upadłościowe"]
 }
 </script>
 
@@ -115,12 +120,17 @@
     position:relative;padding:4px 0;
   }
   .nav-links a:hover{color:var(--navy);}
-  .nav-cta{
+  .nav-links .nav-cta{
     background:var(--navy);color:#fff !important;
     padding:10px 20px;border-radius:999px;font-weight:600;font-size:14px;
     transition:background .2s ease;
   }
-  .nav-cta:hover{background:var(--navy-dark);}
+  .nav-links .nav-cta:hover{background:var(--navy-dark);}
+  .lang-switch{display:flex;gap:2px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;
+    border:1px solid var(--border);border-radius:999px;padding:3px;}
+  .lang-switch a{padding:4px 10px !important;border-radius:999px;color:var(--text-muted) !important;}
+  .lang-switch a.active{background:var(--green);color:#fff !important;}
+  .lang-switch a:not(.active):hover{color:var(--navy) !important;}
   .menu-btn{display:none;background:none;border:none;cursor:pointer;padding:6px;}
   .menu-btn span{display:block;width:24px;height:2px;background:var(--navy-dark);margin:5px 0;transition:.2s;}
 
@@ -212,7 +222,7 @@
   .stat .label{font-size:13.5px;color:var(--text-muted);margin-top:4px;}
 
   .services-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
   }
   .service-card{
     background:#fff;border:1px solid var(--border);border-radius:var(--radius);
@@ -264,6 +274,14 @@
   .footer-wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
   footer .brand{font-family:'Poppins',sans-serif;font-weight:600;color:#fff;}
   footer .legal{font-size:13px;color:rgba(255,255,255,0.55);}
+  .footer-info{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+    padding-bottom:24px;margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.12);font-size:13.5px;line-height:1.7;}
+  .footer-info strong{color:#fff;font-family:'Poppins',sans-serif;font-weight:600;display:block;margin-bottom:4px;}
+  .footer-info a{color:rgba(255,255,255,0.82);}
+  .footer-info a:hover{color:#fff;text-decoration:underline;}
+  .footer-bottom{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;}
+  .footer-bottom a{font-size:13px;color:rgba(255,255,255,0.7);text-decoration:underline;}
+  .form-note a{color:var(--navy);text-decoration:underline;}
 
   @media (max-width: 880px){
     .hero-inner{flex-direction:column;}
@@ -271,6 +289,7 @@
     .about-photo{flex:0 0 auto;width:160px;}
     .services-grid{grid-template-columns:repeat(2,1fr);}
     .contact-wrap{flex-direction:column;}
+    .footer-info{grid-template-columns:1fr;gap:16px;}
   }
   @media (max-width: 720px){
     .nav-links{
@@ -304,6 +323,10 @@
       <a href="#uslugi">Usługi</a>
       <a href="#kontakt">Kontakt</a>
       <a href="#kontakt" class="nav-cta">Napisz do mnie</a>
+      <div class="lang-switch" aria-label="Wybór języka">
+        <a href="./" class="active" hreflang="pl" lang="pl">PL</a>
+        <a href="en/" hreflang="en" lang="en">EN</a>
+      </div>
     </div>
     <button class="menu-btn" id="menuBtn" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -356,7 +379,6 @@
         <div class="stat-card">
           <div class="stat"><div class="num">15+ lat</div><div class="label">doświadczenia w zawodzie</div></div>
           <div class="stat"><div class="num">Wrocław</div><div class="label">obsługa lokalna i zdalna</div></div>
-          <div class="stat"><div class="num">6 dziedzin</div><div class="label">prawa w stałej praktyce</div></div>
         </div>
       </div>
     </div>
@@ -376,8 +398,8 @@
         </div>
         <div class="service-card">
           <div class="ico">02</div>
-          <h3>Prawo gospodarcze i korporacyjne</h3>
-          <p>Bieżąca obsługa prawna spółek, umowy handlowe, kwestie korporacyjne.</p>
+          <h3>Prawo gospodarcze i handlowe</h3>
+          <p>Bieżąca obsługa spółek, umowy handlowe, handel międzynarodowy — przewozy CMR, reguły Incoterms.</p>
         </div>
         <div class="service-card">
           <div class="ico">03</div>
@@ -386,8 +408,8 @@
         </div>
         <div class="service-card">
           <div class="ico">04</div>
-          <h3>Kredyty konsumenckie</h3>
-          <p>Sprawy dotyczące kredytów konsumenckich, w tym sankcji kredytu darmowego.</p>
+          <h3>Ubezpieczenia</h3>
+          <p>Odmowy i zaniżone wypłaty odszkodowań, polisy inwestycyjne (UFK), spory z ubezpieczycielami.</p>
         </div>
         <div class="service-card">
           <div class="ico">05</div>
@@ -398,6 +420,16 @@
           <div class="ico">06</div>
           <h3>Prawo upadłościowe</h3>
           <p>Postępowania upadłościowe i restrukturyzacyjne dla firm i konsumentów.</p>
+        </div>
+        <div class="service-card">
+          <div class="ico">07</div>
+          <h3>Kredyty walutowe, WIBOR, SKD</h3>
+          <p>Kredyty frankowe i inne walutowe, kredyty oparte na WIBOR, sankcja kredytu darmowego.</p>
+        </div>
+        <div class="service-card">
+          <div class="ico">08</div>
+          <h3>Compliance</h3>
+          <p>Zgodność działalności firmy z przepisami — RODO, polityki i procedury wewnętrzne, regulacje sektorowe.</p>
         </div>
       </div>
     </div>
@@ -422,7 +454,7 @@
           </div>
           <div class="info-row">
             <div class="ico">A</div>
-            <div><div class="label">Adres</div><div class="value">Wrocław</div></div>
+            <div><div class="label">Adres</div><div class="value">ul. Dicksteina 6/17<br>51-617 Wrocław</div></div>
           </div>
         </div>
         <form class="contact-form" id="contactForm">
@@ -439,7 +471,7 @@
             <textarea id="message" name="message" required></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Wyślij wiadomość</button>
-          <p class="form-note">Wiadomość zostanie otwarta w Twoim programie pocztowym.</p>
+          <p class="form-note">Wiadomość zostanie otwarta w Twoim programie pocztowym. Zasady przetwarzania danych opisuje <a href="polityka-prywatnosci.html">polityka prywatności</a>.</p>
         </form>
       </div>
     </div>
@@ -449,8 +481,26 @@
 
 <footer>
   <div class="wrap footer-wrap">
-    <div class="brand">Bizgate-Lex</div>
-    <div class="legal">© 2026 Bizgate-Lex Kancelaria Radcy Prawnego Marek Niewiadomski. Wszelkie prawa zastrzeżone.</div>
+    <div class="footer-info">
+      <div>
+        <strong>Bizgate-Lex</strong>
+        Kancelaria Radcy Prawnego<br>Marek Niewiadomski<br>ul. Dicksteina 6/17, 51-617 Wrocław
+      </div>
+      <div>
+        <strong>Radca prawny</strong>
+        Nr wpisu: WR-2137<br>Okręgowa Izba Radców Prawnych we Wrocławiu<br>Tytuł zawodowy uzyskany w Polsce
+      </div>
+      <div>
+        <strong>Dane kontaktowe</strong>
+        <a href="tel:+48501089189">+48 501 089 189</a><br>
+        <a href="mailto:m.niewiadomski@bizgate-lex.pl">m.niewiadomski@bizgate-lex.pl</a><br>
+        NIP: 898 199 58 53
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">© 2026 Bizgate-Lex Kancelaria Radcy Prawnego Marek Niewiadomski</div>
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+    </div>
   </div>
 </footer>
 
