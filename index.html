@@ -339,25 +339,25 @@
     .services-grid{grid-auto-rows:300px;align-items:stretch;}
     .svc .service-card{
       position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:1;
-      transition:width .45s cubic-bezier(.2,.8,.2,1) .2s, height .45s cubic-bezier(.2,.8,.2,1) .2s,
-        transform .45s cubic-bezier(.2,.8,.2,1) .2s, box-shadow .45s ease .2s, border-color .3s ease .2s, z-index 0s linear .65s;
+      transition:width .45s cubic-bezier(.2,.8,.2,1) .35s, height .45s cubic-bezier(.2,.8,.2,1) .35s,
+        transform .45s cubic-bezier(.2,.8,.2,1) .35s, box-shadow .45s ease .35s, border-color .3s ease .35s, z-index 0s linear .8s;
     }
     .svc:nth-child(4n+3) .service-card,.svc:nth-child(4n+4) .service-card{left:auto;right:0;}
     .svc:nth-child(n+5) .service-card{top:auto;bottom:0;}
     .svc .service-card{pointer-events:none;}
-    .svc .svc-short,.svc .svc-more{transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1) .2s, opacity .3s ease .2s;}
-    .svc:hover .svc-short,.svc:focus-within .svc-short{transition-delay:.25s;}
-    .svc .svc-cta,.svc .svc-inline{pointer-events:auto;visibility:hidden;transition:visibility 0s linear .2s, background .2s ease;}
+    .svc .svc-short,.svc .svc-more{transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1) .35s, opacity .3s ease .35s;}
+    .svc:hover .svc-short,.svc:focus-within .svc-short{transition-delay:.45s;}
+    .svc .svc-cta,.svc .svc-inline{pointer-events:auto;visibility:hidden;transition:visibility 0s linear .35s, background .2s ease;}
     .svc:hover .svc-cta,.svc:focus-within .svc-cta,.svc:hover .svc-inline,.svc:focus-within .svc-inline{visibility:visible;transition:visibility 0s, background .2s ease;}
     .svc:hover .service-card,.svc:focus-within .service-card{
       width:calc(200% + 20px);height:calc(200% + 20px);z-index:30;
       transform:translateY(-8px);border-color:var(--green);
       box-shadow:0 44px 90px -28px rgba(14,39,82,0.5), 0 0 0 1px rgba(46,164,91,0.15);
-      transition:width .45s cubic-bezier(.2,.8,.2,1) .25s, height .45s cubic-bezier(.2,.8,.2,1) .25s,
-        transform .45s cubic-bezier(.2,.8,.2,1) .25s, box-shadow .45s ease .25s, border-color .3s ease .25s, z-index 0s;
+      transition:width .45s cubic-bezier(.2,.8,.2,1) .45s, height .45s cubic-bezier(.2,.8,.2,1) .45s,
+        transform .45s cubic-bezier(.2,.8,.2,1) .45s, box-shadow .45s ease .45s, border-color .3s ease .45s, z-index 0s;
     }
     .svc:hover .svc-short,.svc:focus-within .svc-short{grid-template-rows:0fr;opacity:0;}
-    .svc:hover .svc-more,.svc:focus-within .svc-more{grid-template-rows:1fr;opacity:1;transition-delay:.37s;}
+    .svc:hover .svc-more,.svc:focus-within .svc-more{grid-template-rows:1fr;opacity:1;transition-delay:.57s;}
     .svc:hover .svc-plus,.svc:focus-within .svc-plus{transform:rotate(45deg);background:var(--green);color:#fff;border-color:var(--green);}
     .svc:hover h3,.svc:focus-within h3{font-size:21px;transition:font-size .3s ease;}
     .svc .service-card{display:flex;flex-direction:column;}
@@ -601,7 +601,7 @@
             <div class="svc-more"><div>
               <p class="svc-lead">Wspieram firmy w bieżącej działalności i w kontaktach z kontrahentami, także zagranicznymi.</p>
               <ul><li>przygotowanie i opiniowanie umów handlowych, dystrybucyjnych i serwisowych</li><li>negocjowanie warunków, kary umowne, rozwiązywanie umów</li><li>handel międzynarodowy: reguły Incoterms, przewozy w reżimie CMR, odpowiedzialność przewoźnika</li><li>spory z kontrahentami i windykacja należności</li></ul>
-              <div class="svc-cta-box"><p>Masz sprawę z tego obszaru? Opisz ją krótko — odpowiadam zwykle w ciągu 1–2 dni roboczych.</p><a href="#kontakt" class="svc-cta">Napisz do mnie →</a></div>
+              <div class="svc-cta-box"><p>Kto płaci za transport i kiedy ryzyko przechodzi na kupującego? Sprawdź w interaktywnej tabeli.</p><span class="svc-cta-pair"><a href="poradniki/incoterms-2020.html" class="svc-cta">Tabela Incoterms →</a><a href="#kontakt" class="svc-cta svc-cta-alt">Napisz do mnie</a></span></div>
             </div></div>
           </article>
         </div>

@@ -654,7 +654,7 @@
     head.addEventListener('mouseenter', () => {
       if (!desk.matches || !hoverDev.matches) return;
       clearTimeout(timer);
-      timer = setTimeout(() => show(i), 250);
+      timer = setTimeout(() => show(i), 400);
     });
     head.addEventListener('mouseleave', () => clearTimeout(timer));
     head.addEventListener('click', () => {
@@ -674,7 +674,7 @@
   function fromHash(){
     const id = location.hash.slice(1);
     const i = blocks.findIndex(b => b.id === id);
-    if (desk.matches){ show(i >= 0 ? i : 0, {force: true}); }
+    if (desk.matches){ if (i >= 0) show(i, {force: true}); else if (current < 0) show(0, {force: true}); }
     else if (i >= 0 && !blocks[i].classList.contains('open')) toggleMobile(i);
   }
   desk.addEventListener('change', () => {
