@@ -318,6 +318,7 @@
     padding:9px 16px;border-radius:999px;white-space:nowrap;transition:background .2s ease;}
   .svc-cta:hover{background:var(--green-dark);}
   .svc-cta-pair{display:flex;gap:8px;flex-wrap:wrap;}
+  .svc-inline{color:var(--navy);font-weight:600;text-decoration:underline;}
   .svc-cta.svc-cta-alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy);padding:7.5px 15px;}
   .svc-cta.svc-cta-alt:hover{background:var(--navy);color:#fff;}
   .svc-cta.svc-cta-test{position:relative;animation:skdPulse 2.4s ease-out infinite;}
@@ -346,8 +347,8 @@
     .svc .service-card{pointer-events:none;}
     .svc .svc-short,.svc .svc-more{transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1) .2s, opacity .3s ease .2s;}
     .svc:hover .svc-short,.svc:focus-within .svc-short{transition-delay:.25s;}
-    .svc .svc-cta{pointer-events:auto;visibility:hidden;transition:visibility 0s linear .2s, background .2s ease;}
-    .svc:hover .svc-cta,.svc:focus-within .svc-cta{visibility:visible;transition:visibility 0s, background .2s ease;}
+    .svc .svc-cta,.svc .svc-inline{pointer-events:auto;visibility:hidden;transition:visibility 0s linear .2s, background .2s ease;}
+    .svc:hover .svc-cta,.svc:focus-within .svc-cta,.svc:hover .svc-inline,.svc:focus-within .svc-inline{visibility:visible;transition:visibility 0s, background .2s ease;}
     .svc:hover .service-card,.svc:focus-within .service-card{
       width:calc(200% + 20px);height:calc(200% + 20px);z-index:30;
       transform:translateY(-8px);border-color:var(--green);
@@ -665,7 +666,7 @@
             <div class="svc-more"><div>
               <p class="svc-lead">Analizuję umowy kredytowe i reprezentuję kredytobiorców w sporach z bankami.</p>
               <ul><li>kredyty frankowe i inne walutowe: nieważność umowy, rozliczenia z bankiem</li><li>kredyty oparte na WIBOR: analiza umowy i ocena szans</li><li>sankcja kredytu darmowego (SKD): zwrot odsetek i prowizji, także przy kredytach już spłaconych</li><li>obrona w sprawach wytoczonych przez banki i fundusze sekurytyzacyjne</li></ul>
-              <div class="svc-cta-box"><p>Nie wiesz, czy Twoja umowa się kwalifikuje? Sprawdź to w minutę albo opisz sprawę.</p><span class="svc-cta-pair"><a href="test-skd.html" class="svc-cta svc-cta-test">Sprawdź w teście SKD →</a><a href="#kontakt" class="svc-cta svc-cta-alt">Napisz do mnie</a></span></div>
+              <div class="svc-cta-box"><p>Nie wiesz, czy Twoja umowa się kwalifikuje? Sprawdź to w minutę albo przeczytaj <a href="poradniki/sankcja-kredytu-darmowego.html" class="svc-inline">poradnik o SKD</a>.</p><span class="svc-cta-pair"><a href="test-skd.html" class="svc-cta svc-cta-test">Sprawdź w teście SKD →</a><a href="#kontakt" class="svc-cta svc-cta-alt">Napisz do mnie</a></span></div>
             </div></div>
           </article>
         </div>

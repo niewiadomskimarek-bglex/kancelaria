@@ -90,6 +90,9 @@
   .btn-ghost{border-color:var(--navy);color:var(--navy);background:#fff;}
   .btn-ghost:hover{background:var(--navy);color:#fff;}
   .restart{margin-top:20px;}
+  .guide-link{margin:18px 0 0 !important;font-size:15px !important;}
+  .guide-link a,.guide-cta{color:var(--navy);font-weight:600;}
+  .guide-link a:hover,.guide-cta:hover{text-decoration:underline;}
 
   .about-skd{margin-top:44px;}
   .about-skd h2{font-family:'Poppins',sans-serif;color:var(--navy-dark);font-size:21px;margin:0 0 10px;}
@@ -134,6 +137,7 @@
       <h2>Czym jest sankcja kredytu darmowego?</h2>
       <p>Jeśli bank lub firma pożyczkowa naruszy określone obowiązki informacyjne przy zawieraniu umowy kredytu konsumenckiego, kredytobiorca może złożyć oświadczenie o skorzystaniu z SKD. Wtedy zwraca tylko pożyczony kapitał, bez odsetek i innych kosztów kredytu. Zapłacone już odsetki i prowizje podlegają zwrotowi.</p>
       <p>Najczęstsze nieprawidłowości dotyczą sposobu wyliczenia kosztów, np. naliczania odsetek od kredytowanej prowizji, błędnie podanej rzeczywistej rocznej stopy oprocentowania (RRSO) albo niejasnych zasad zmiany oprocentowania i opłat. Prawo do SKD wygasa po roku od wykonania umowy.</p>
+          <p><a href="/poradniki/sankcja-kredytu-darmowego.html" class="guide-cta">Pełny poradnik o SKD: podstawa prawna, orzecznictwo, terminy i przykład liczbowy →</a></p>
     </section>
 
     <p class="disclaimer">Test ma charakter wyłącznie orientacyjny i nie stanowi porady prawnej. Ostateczna ocena możliwości skorzystania z sankcji kredytu darmowego wymaga analizy umowy. Odpowiedzi nie są nigdzie zapisywane ani wysyłane — test działa wyłącznie w Twojej przeglądarce.</p>
@@ -197,6 +201,7 @@
       <li>jeśli kredyt jest spłacony — zaświadczenie o spłacie</li></ul></div>`;
   const urgentBox = `<div class="urgent"><strong>Liczy się czas</strong>
       <p>Kredyt jest już spłacony, więc biegnie roczny termin na złożenie oświadczenia o SKD. Nie odkładaj tego — skontaktuj się jak najszybciej, najlepiej telefonicznie.</p></div>`;
+  const guide = `<p class="guide-link">Chcesz dowiedzieć się więcej? <a href="/poradniki/sankcja-kredytu-darmowego.html">Przeczytaj poradnik o sankcji kredytu darmowego →</a></p>`;
   const restart = `<div class="restart"><button class="link-btn" data-act="restart">↺ Rozwiąż test od nowa</button></div>`;
 
   function render(){
@@ -223,7 +228,7 @@
     el.innerHTML = `<div class="result ${r.cls}">
       <span class="result-badge">${r.badge}</span>
       <h2>${r.title}</h2><p>${r.text}</p>
-      ${urgent ? urgentBox : ''}${docs}${ctas}${restart}</div>`;
+      ${urgent ? urgentBox : ''}${docs}${ctas}${guide}${restart}</div>`;
     focusResult();
   }
   function focusResult(){
