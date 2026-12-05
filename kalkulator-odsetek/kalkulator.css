@@ -1,0 +1,86 @@
+/* Kalkulator odsetek – style w barwach strony */
+[hidden]{display:none !important;}
+.zakladki{display:flex;gap:6px;margin:0 0 18px;}
+.zakladka{font:500 14px 'Inter',sans-serif;background:#fff;color:var(--navy);border:1.5px solid var(--border);padding:8px 16px;border-radius:999px;cursor:pointer;}
+.zakladka:hover{border-color:var(--navy);}
+.zakladka.aktywna{background:var(--navy);border-color:var(--navy);color:#fff;}
+.karta{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-bottom:16px;box-shadow:0 18px 50px -34px rgba(15,39,82,0.30);}
+.karta h2,.objasnienie h2{font-family:'Poppins',sans-serif;color:var(--navy-dark);font-size:18px;margin:0 0 12px;}
+.karta h3{font-family:'Poppins',sans-serif;color:var(--navy-dark);font-size:15px;margin:20px 0 6px;}
+.uklad{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start;}
+.panel-spraw{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:12px;position:sticky;top:12px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 24px);}
+.panel-spraw ul{list-style:none;margin:0;padding:0;overflow:auto;}
+.panel-spraw li{padding:8px 10px;border-radius:8px;cursor:pointer;line-height:1.3;font-size:14px;}
+.panel-spraw li small{display:block;color:var(--text-muted);font-size:11px;}
+.panel-spraw li:hover{background:var(--bg-soft);}
+.panel-spraw li.aktywna{background:rgba(46,164,91,0.12);font-weight:600;}
+.siatka{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-bottom:10px;}
+.karta label{display:flex;flex-direction:column;gap:4px;color:var(--text-muted);font-size:13px;}
+.karta label.check{flex-direction:row;align-items:flex-start;gap:8px;color:var(--text);margin-top:6px;font-size:14px;}
+.karta label.check input{margin-top:4px;accent-color:var(--green);}
+.karta input,.karta select,.panel-spraw input{font:15px 'Inter',sans-serif;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;color:var(--text);background:#fff;min-width:0;}
+.karta input:focus,.karta select:focus,.panel-spraw input:focus{outline:none;border-color:var(--green);}
+.karta table{border-collapse:collapse;width:100%;}
+.karta th,.karta td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;font-size:14px;}
+.karta th{font-weight:600;color:var(--text-muted);font-size:12px;background:var(--bg-soft);}
+.karta th small{font-weight:400;}
+td.l,th.l{text-align:right !important;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.pozycje input{width:100%;}
+.pozycje td:first-child{width:36px;color:var(--text-muted);}
+.pozycje td:nth-child(3){width:150px;} .pozycje td:nth-child(4){width:170px;} .pozycje td:last-child{width:36px;}
+.usun{border:0;background:none;color:#b23b3b;font-size:20px;cursor:pointer;line-height:1;}
+.przyciski{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap;}
+button.glowny,button.drugorzedny{font:600 15px 'Poppins',sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;}
+button.glowny{background:var(--green);color:#fff;border:1.5px solid var(--green);}
+button.glowny:hover{background:var(--green-dark);border-color:var(--green-dark);}
+button.drugorzedny{background:#fff;color:var(--navy);border:1.5px solid var(--border);font-weight:500;font-family:'Inter',sans-serif;font-size:14px;}
+button.drugorzedny:hover{border-color:var(--navy);}
+button.niebezpieczny{color:#b23b3b;} button.niebezpieczny:hover{border-color:#b23b3b;}
+.maly{padding:4px 10px !important;font-size:12px !important;}
+.pelny{width:100%;}
+.blad{color:#b23b3b;background:#fbeaea;padding:8px 12px;border-radius:8px;margin:12px 0 0;}
+.naglowek-sprawy{display:flex;gap:14px;align-items:flex-end;}
+.rozciagnij{flex:1;}
+.tresc{min-width:0;}
+#nazwa-sprawy{font-weight:600;font-size:16px;}
+.naglowek-wyniku{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.naglowek-wyniku h2{margin:0;}
+.naglowek-wyniku div{display:flex;gap:8px;}
+.parametry{color:var(--text-muted);margin:6px 0 4px;font-size:14px;}
+.info{color:var(--text-muted);font-size:13px;margin:2px 0 6px;}
+.uwaga{color:var(--amber);background:var(--amber-bg);font-size:13px;margin:2px 0 6px;padding:6px 10px;border-radius:8px;}
+.przewijana{overflow-x:auto;}
+tr.suma td{font-weight:600;background:var(--bg-soft);}
+.zestawienie{margin-top:20px;}
+.podsumowanie{margin-top:20px;width:auto !important;min-width:min(420px,100%);margin-left:auto;}
+.podsumowanie td{font-size:15px !important;}
+.podsumowanie tr.razem td{font-weight:700;font-size:17px !important;border-top:2px solid var(--green);color:var(--navy-dark);}
+.przypis{color:var(--text-muted);font-size:12px;margin-top:16px;}
+#historia tr.wybrany td{background:rgba(46,164,91,0.08);}
+.objasnienie{margin-top:36px;}
+.objasnienie p{color:var(--text);font-size:15px;}
+.cta-box{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-top:18px;}
+.cta-box p{margin:0;flex:1 1 260px;}
+.cta{background:var(--green);color:#fff;font-family:'Poppins',sans-serif;font-weight:600;padding:10px 18px;border-radius:999px;white-space:nowrap;}
+.cta:hover{background:var(--green-dark);}
+@media (max-width:900px){
+  .uklad{grid-template-columns:minmax(0,1fr);}
+  .panel-spraw{position:static;max-height:none;}
+  .panel-spraw ul{max-height:200px;}
+  .siatka{grid-template-columns:1fr;}
+  .naglowek-sprawy{flex-direction:column;align-items:stretch;}
+  .karta{padding:14px;}
+  .pozycje thead{display:none;}
+  .pozycje tr{display:grid;grid-template-columns:28px 1fr 1fr 30px;gap:6px;padding:8px 0;border-bottom:1px solid var(--border);}
+  .pozycje td{border:0;padding:0;width:auto !important;}
+  .pozycje td:nth-child(2){grid-column:2 / 4;}
+  .pozycje td:nth-child(3){grid-column:2;} .pozycje td:nth-child(4){grid-column:3;}
+  .pozycje td:last-child{grid-row:1;grid-column:4;}
+}
+@media print{
+  header,.divider,.call-fab,.nie-drukuj{display:none !important;}
+  main{padding:0 !important;background:none !important;}
+  .uklad{display:block;}
+  .karta{border:0;box-shadow:none;padding:0;}
+}
+.przewijana th,.przewijana td{white-space:nowrap;}
