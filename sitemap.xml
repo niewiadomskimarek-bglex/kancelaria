@@ -39,4 +39,12 @@
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
+  <url>
+    <loc>https://bizgate-lex.pl/poradniki/firma-w-polsce-dla-cudzoziemcow.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://bizgate-lex.pl/en/guides/doing-business-in-poland.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
 </urlset>
