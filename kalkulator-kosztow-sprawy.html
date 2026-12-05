@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator kosztów sprawy cywilnej | BizGate-Lex</title>
+<meta name="description" content="Kalkulator kosztów sprawy cywilnej: opłata sądowa, koszty zastępstwa procesowego, wydatki i rozliczenie kosztów według wyniku sprawy. Uproszczony szacunek, dane zostają na Twoim urządzeniu.">
+<link rel="canonical" href="https://bizgate-lex.pl/kalkulator-kosztow-sprawy.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Kalkulator kosztów sprawy cywilnej">
+<meta property="og:description" content="Opłata sądowa, koszty pełnomocników i rozliczenie kosztów według wyniku sprawy. Uproszczony szacunek.">
+<meta property="og:url" content="https://bizgate-lex.pl/kalkulator-kosztow-sprawy.html">
+<meta property="og:image" content="https://bizgate-lex.pl/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E2752">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root{
+    --navy:#173B7C; --navy-dark:#0E2752; --green:#2EA45B; --green-dark:#1F7A41;
+    --text:#1B2430; --text-muted:#5C6675; --border:#E3E9EC; --bg-soft:#F4F8F7;
+    --amber:#B7791F; --amber-bg:#FDF6E7; --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:90px;}
+  body{margin:0;font-family:'Inter',sans-serif;color:var(--text);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  a{color:var(--navy);}
+  h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--navy-dark);line-height:1.2;}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .nav-logo img{height:38px;width:auto;}
+  .nav-logo span{font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:var(--navy-dark);}
+  .nav-logo span b{font-weight:600;color:var(--green-dark);}
+  .nav-right{display:flex;gap:22px;align-items:center;font-size:14.5px;font-weight:500;}
+  .nav-right a{text-decoration:none;color:var(--text);}
+  .nav-right a:hover{color:var(--navy);}
+  .nav-right .nav-cta{background:var(--navy);color:#fff;padding:9px 18px;border-radius:999px;font-weight:600;}
+  .nav-right .nav-cta:hover{background:var(--navy-dark);color:#fff;}
+  .divider{height:6px;background:linear-gradient(90deg,var(--navy) 0 46%, var(--green) 46% 100%);}
+  footer{background:var(--navy-dark);color:rgba(255,255,255,.6);font-size:13px;text-align:center;padding:22px 24px;}
+  footer a{color:rgba(255,255,255,.85);}
+  .call-fab{display:none;}
+  @media (max-width: 720px){
+    .nav-right a:not(.nav-cta){display:none;}
+    .call-fab{display:flex;align-items:center;justify-content:center;gap:10px;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;
+      background:var(--green);color:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;padding:15px 20px;border-radius:999px;
+      text-decoration:none;box-shadow:0 10px 28px -8px rgba(15,39,82,.45);}
+    .call-fab svg{width:20px;height:20px;}
+  }
+
+
+.calc{--ink:var(--text);--muted:var(--text-muted);--line:var(--border);--paper:#fff;--bg:var(--bg-soft);--cg:var(--green-dark);--shadow:0 18px 40px -28px rgba(14,39,82,.35)}
+body{background:var(--bg-soft)}.calc{color:var(--ink);font:15px/1.5 'Inter',sans-serif}.calc button,.calc input,.calc select{font:inherit}.calc button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:34px 24px 56px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.3px}.mark{width:39px;height:39px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:19px}.tag{color:var(--muted);font-size:13px}.chero{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.eyebrow{font-family:'Poppins',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--green-dark);font-weight:600}.chero h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.5px;margin:6px 0}.chero p{margin:8px 0 0;color:var(--muted)}.save{border:2px solid var(--green);background:var(--green);color:#fff;border-radius:999px;padding:11px 22px;font-weight:600;transition:background .2s ease}.save:hover{background:var(--green-dark);border-color:var(--green-dark)}.save.alt{background:#fff;color:var(--navy);border-color:var(--navy)}.save.alt:hover{background:var(--navy);color:#fff}.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(350px,.95fr);gap:20px;align-items:start}.left{display:grid;gap:17px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.cardhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.cardhead h2{font-size:17px;margin:0}.step{font-family:'Poppins',sans-serif;color:var(--green-dark);background:rgba(46,164,91,.12);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:600}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px}.field label{font-size:12.5px;color:var(--navy-dark);font-weight:600}.hint{font-size:11.5px;color:var(--text-muted);line-height:1.45}.field input,.field select{height:44px;width:100%;border:1px solid var(--line);border-radius:10px;padding:0 12px;color:var(--ink);background:#fff;outline:none}.field input:focus,.field select:focus,.extra input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,164,91,.15);outline:none}.money{position:relative}.money input{padding-right:44px}.money span{position:absolute;right:13px;top:10px;color:var(--text-muted)}.switchrow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.switchrow:last-child{border:0;padding-bottom:0}.switchrow strong{display:block;font-size:13.5px;color:var(--navy-dark)}.switchrow small{color:var(--muted);font-size:11px}.switch{appearance:none;flex-shrink:0;margin:0 0 0 12px;width:39px;height:23px;background:#d6dde1;border-radius:99px;position:relative;cursor:pointer;transition:.2s}.switch:before{content:"";position:absolute;background:white;width:17px;height:17px;left:3px;top:3px;border-radius:50%;box-shadow:0 1px 3px #0002;transition:.2s}.switch:checked{background:var(--green)}.switch:focus-visible{outline:2px solid var(--green);outline-offset:2px}.switch:checked:before{transform:translateX(16px)}.extras{display:grid;gap:8px}.extra{display:grid;grid-template-columns:1fr 105px 135px 36px;gap:8px}.extra input{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px}.iconbtn{border:1px solid var(--line);border-radius:9px;background:#fff;color:#8A1F1F}.add{border:0;background:transparent;color:var(--green-dark);font-weight:600;padding:7px 0 0}.result{position:sticky;top:92px}.resulttop{background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;border-radius:14px;padding:20px;margin-bottom:12px}.netbox{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 16px;margin-bottom:13px;border:1px solid rgba(46,164,91,.35);background:rgba(46,164,91,.06);border-radius:12px}.netbox .caption{font-size:13px;font-weight:700;color:var(--navy-dark)}.netbox small{font-size:11px;color:var(--text-muted)}.netbox strong{font-family:'Poppins',sans-serif;font-size:21px;white-space:nowrap;color:var(--green-dark)}.resulttop .caption{color:rgba(255,255,255,.75);font-size:12px}.total{font-family:'Poppins',sans-serif;font-size:36px;font-weight:700;letter-spacing:-.5px;margin:3px 0 1px}.resulttop small{color:rgba(255,255,255,.7)}.rows{display:grid}.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:12px}.row:last-child{border:0}.row span{font-size:13px;color:var(--text-muted)}.row b{font-size:14px;white-space:nowrap;color:var(--navy-dark)}.subhead{margin:20px 0 2px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--green-dark);font-weight:700}.info{margin-top:16px;border-radius:11px;background:var(--bg-soft);padding:12px 14px;color:var(--text-muted);font-size:11.5px}.info strong{color:var(--navy-dark)}.histhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.histhead h2{margin:0;font-size:17px}.clear{border:0;background:transparent;color:var(--text-muted);font-size:12px}.clear:hover{color:#8A1F1F}.history{display:grid;gap:8px}.histitem{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 12px;background:var(--bg-soft);border-radius:10px;transition:background .2s ease}.histitem:hover{background:rgba(46,164,91,.08)}.histitem strong{font-size:13px}.histitem small{display:block;color:var(--muted);font-size:11px}.histitem b{font-size:13px}.empty{color:var(--muted);font-size:13px;padding:6px 0}.foot{margin:22px 4px;color:var(--text-muted);font-size:12px} .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--navy-dark);color:#fff;padding:11px 16px;border-radius:10px;z-index:70;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.result{position:static;grid-row:1}.chero{align-items:start;gap:15px;flex-direction:column}.shell{padding:24px 16px 110px}}@media(max-width:500px){.grid2{grid-template-columns:1fr}.card{padding:18px}.extra{grid-template-columns:1fr 95px 34px}.extra select{grid-column:1/3;grid-row:2}.extra button{grid-column:3;grid-row:2}} .printMeta{font-size:12px;color:var(--text-muted);margin:-5px 0 12px}.printMeta:empty{display:none}@media print{body{background:#fff}header,.divider,footer,.call-fab,.crumbs,.cta-box,.histcard{display:none!important}.shell{max-width:none;padding:0}.chero button,.left,.history,.toast,.histhead .clear,.ctag{display:none!important}.foot{display:block!important;margin-top:12px;font-size:9px;color:#66736c}.chero{margin:0 0 14px}.chero h1{font-size:25px}.chero p{display:none}.layout{display:block}.result{position:static;box-shadow:none;border:1px solid #ddd;padding:18px}.netbox{print-color-adjust:exact;-webkit-print-color-adjust:exact}.resulttop{background:#0E2752!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.card{box-shadow:none}.info a{color:inherit}.histhead{display:none}}
+
+.crumbs{font-size:13px;color:var(--text-muted);margin-bottom:10px}.crumbs a{color:var(--text-muted);text-decoration:none}.crumbs a:hover{color:var(--navy)}
+.ctag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-muted);margin-top:10px}
+.ctag svg{width:14px;height:14px;color:var(--green-dark)}
+.cta-box{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--green);border-radius:18px;padding:20px 22px}
+.cta-box p{margin:0;font-size:15px;max-width:640px}.cta-box strong{font-family:'Poppins',sans-serif;color:var(--navy-dark)}
+.cta-box a{display:inline-flex;align-items:center;padding:11px 22px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:var(--green-dark)}
+.layout>*{min-width:0}
+.extra select{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 8px;background:#fff;color:var(--ink)}
+.extra select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,164,91,.15);outline:none}
+#extras + .add + .hint{display:block;margin-top:4px}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a href="/" class="nav-logo"><img src="/logo.png" alt="BizGate-Lex logo"><span>BizGate<b>-Lex</b></span></a>
+    <div class="nav-right">
+      <a href="/">Strona główna</a>
+      <a href="/#wspolpraca">Współpraca</a>
+      <a href="/#kontakt" class="nav-cta">Kontakt</a>
+    </div>
+  </nav>
+</header>
+<div class="divider"></div>
+<main class="shell calc">
+<div class="crumbs"><a href="/">Strona główna</a> › Kalkulator kosztów sprawy</div>
+<section class="chero"><div><div class="eyebrow">Kalkulator spraw cywilnych</div><h1>Ile może kosztować sprawa?</h1><p>Wpisz wartości, a zestawienie zaktualizuje się automatycznie.</p><div class="ctag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Twoje dane zostają na tym urządzeniu</div></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button id="pdf" class="save alt">Eksportuj PDF</button><button id="save" class="save">Zapisz analizę</button></div></section>
+<div class="layout"><div class="left">
+<section class="card"><div class="cardhead"><h2>Wartość przedmiotu sprawy</h2><span class="step">01</span></div><div class="field"><label for="value">WPS / WPZ · wspólna wartość do wyliczeń</label><div class="money"><input id="value" type="number" min="0" step="100" value="50000"><span>zł</span></div><small class="hint">Ta sama wartość stanowi podstawę opłaty sądowej i stawek zastępstwa procesowego.</small></div></section>
+<section class="card"><div class="cardhead"><h2>Pełnomocnicy i wynik sprawy</h2><span class="step">02</span></div>
+<div class="switchrow"><div><strong>Mój pełnomocnik</strong><small>Adwokat lub radca prawny</small></div><input id="myRep" class="switch" type="checkbox" checked></div>
+<div class="switchrow"><div><strong>Pełnomocnik drugiej strony</strong><small>Uwzględnij możliwe koszty zastępstwa przeciwnika</small></div><input id="oppRep" class="switch" type="checkbox" checked></div>
+<div class="field" style="margin-top:15px"><label for="win">Szacowany stopień wygranej</label><select id="win"><option value="100">Wygrywam w całości · 100%</option><option value="75">Wygrywam w ¾ · 75%</option><option value="50" selected>Wygrywam w połowie · 50%</option><option value="25">Wygrywam w ¼ · 25%</option><option value="0">Przegrywam w całości · 0%</option></select><small class="hint">Orientacyjny podział kosztów według wyniku; sąd może rozliczyć je inaczej.</small></div><div class="field" style="margin-top:14px"><label for="courtPayer">Kto ponosi opłatę sądową?</label><select id="courtPayer"><option value="mine">Ja</option><option value="opp">Przeciwnik</option></select><small class="hint">Wybierz stronę, której przypisujemy ten wydatek w symulacji.</small></div>
+<div class="grid2" style="margin-top:14px">
+<div class="field"><label for="myMult">Stawka mojego pełnomocnika</label><select id="myMult"><option value="1">Minimalna · 100%</option><option value="1.5">Podwyższona · 150%</option><option value="2">Podwójna · 200%</option><option value="3">Potrójna · 300%</option></select></div>
+<div class="field"><label for="oppMult">Stawka pełnomocnika przeciwnika</label><select id="oppMult"><option value="1">Minimalna · 100%</option><option value="1.5">Podwyższona · 150%</option><option value="2">Podwójna · 200%</option><option value="3">Potrójna · 300%</option></select></div>
+</div></section>
+<section class="card"><div class="cardhead"><h2>Dodatkowe wydatki</h2><span class="step">03</span></div><div class="extras" id="extras"></div><button id="add" class="add">＋ Dodaj koszt, np. biegły lub tłumaczenie</button><small class="hint">Przy każdym wydatku wskaż, która strona go poniosła.</small></section>
+</div>
+<aside class="card result"><div class="cardhead"><h2>Szacunkowe zestawienie</h2><span class="step">LIVE</span></div><div class="resulttop"><div class="caption">Moje koszty poniesione</div><div id="total" class="total">—</div><small>przed ewentualnym zwrotem kosztów</small></div><div class="printMeta" id="printMeta"></div><div class="rows">
+<div class="row"><span>Opłata sądowa · ponosi: <b id="courtWho">Ja</b></span><b id="court">—</b></div>
+<div class="row"><span>Mój pełnomocnik</span><b id="mine">—</b></div>
+<div class="row"><span>Pełne koszty pełnomocnika przeciwnika</span><b id="oppFull">—</b></div>
+<div class="row"><span>Dodatkowe wydatki poniesione przeze mnie</span><b id="extraMine">—</b></div><div class="row"><span>Dodatkowe wydatki poniesione przez przeciwnika</span><b id="extraOpp">—</b></div>
+<div class="subhead">Rozliczenie kosztów · szacunek proporcjonalny</div>
+<div class="row"><span>Moja część kosztów według udziału</span><b id="awardedMine">—</b></div>
+<div class="row"><span>Część kosztów przeciwnika według udziału</span><b id="awardedOpp">—</b></div>
+<div class="row"><span>Zasądzona kwota kosztów po potrąceniu</span><b id="awardedAmount">—</b></div>
+<div class="row"><span>Zasądzone na rzecz</span><b id="awardedWho">—</b></div>
+<div class="row"><span>Koszty netto · zasądzona kwota − moje wydatki</span><b id="netCosts">—</b></div>
+<div class="subhead">Wynik sprawy</div>
+<div class="row"><span>Wynik bez kosztów</span><b id="resultNoCosts">—</b></div>
+<div class="row"><span>Wynik z kosztami</span><b id="resultWithCosts">—</b></div>
+</div>
+<div class="netbox"><div><div class="caption">Netto wartości roszczenia</div><small>WPS × procent wygranej − poniesiona opłata sądowa − mój pełnomocnik</small></div><strong id="netto">—</strong></div>
+<div class="info"><strong>Jak liczymy?</strong><br>Najpierw szacujemy część kosztów każdej strony, a następnie pokazujemy jedną różnicę po potrąceniu na rzecz strony z wyższą należnością. To uproszczony szacunek; sąd może zastosować inne zasady rozliczenia.</div></aside></div>
+<div class="cta-box"><p><strong>Chcesz dokładnej wyceny?</strong> Kalkulator pokazuje uproszczony szacunek. Opisz sprawę, a ocenię koszty, ryzyko i szanse w Twojej sytuacji.</p><a href="/#kontakt">Napisz do mnie →</a></div>
+<section class="card histcard" style="margin-top:20px"><div class="histhead"><h2>Historia analiz</h2><button id="clear" class="clear">Wyczyść historię</button></div><div class="history" id="history"></div></section>
+<div class="foot">Kalkulator ma charakter informacyjny. Nie uwzględnia wyjątków dotyczących rodzaju sprawy, trybu postępowania, zwolnień ani szczególnych stawek. Sąd ustala koszty końcowe w konkretnej sprawie. Podstawy: <a href="https://eli.gov.pl/eli/DU/2025/1228/ogl/pol" target="_blank" rel="noreferrer">art. 13 ustawy o kosztach sądowych</a>, <a href="https://eli.gov.pl/eli/DU/2026/215/ogl/pol" target="_blank" rel="noreferrer">§ 2 stawek adwokackich</a>, <a href="https://eli.gov.pl/eli/DU/2026/118/ogl" target="_blank" rel="noreferrer">§ 2 stawek radcowskich</a>.</div>
+</main><div class="toast" id="toast"></div>
+<footer>© 2026 BizGate-Lex Kancelaria Radcy Prawnego Marek Niewiadomski · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></footer>
+<a href="tel:+48501089189" class="call-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Zadzwoń: 501 089 189</a>
+<script>
+const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('pl-PL',{style:'currency',currency:'PLN',maximumFractionDigits:2}).format(Number(n)||0);
+$('win').innerHTML=Array.from({length:21},(_,i)=>{let pct=100-i*5,label=pct===100?'Wygrywam w całości · 100%':pct===0?'Przegrywam w całości · 0%':'Wygrywam w '+pct+'%';return '<option value="'+pct+'"'+(pct===50?' selected':'')+'>'+label+'</option>'}).join('');
+const thresholds=[[500,90],[1500,270],[5000,900],[10000,1800],[50000,3600],[200000,5400],[2000000,10800],[5000000,15000],[Infinity,25000]];
+function legalFee(v){return thresholds.find(([max])=>v<=max)?.[1]||0}
+function courtFee(v){if(v<=0)return 0;if(v<=500)return 30;if(v<=1500)return 100;if(v<=4000)return 200;if(v<=7500)return 400;if(v<=10000)return 500;if(v<=15000)return 750;if(v<=20000)return 1000;return Math.min(100000,Math.ceil(v*.05))}
+function extras(){return [...document.querySelectorAll('.extra')].map(x=>({name:x.querySelector('.ename').value||'Inny wydatek',amount:Math.max(0,+x.querySelector('.eamount').value||0),payer:x.querySelector('.epayer').value}))}
+function calculate(){let value=Math.max(0,+$('value').value||0),court=courtFee(value),mine=$('myRep').checked?legalFee(value)*+$('myMult').value:0,opp=$('oppRep').checked?legalFee(value)*+$('oppMult').value:0,items=extras(),mineEx=items.filter(x=>x.payer==='mine').reduce((s,x)=>s+x.amount,0),oppEx=items.filter(x=>x.payer==='opp').reduce((s,x)=>s+x.amount,0),win=+$('win').value/100,courtMine=$('courtPayer').value==='mine'?court:0,courtOpp=$('courtPayer').value==='opp'?court:0,costsMine=courtMine+mine+mineEx,costsOpp=courtOpp+opp+oppEx,awardedMine=costsMine*win,awardedOpp=costsOpp*(1-win),awardNet=awardedMine-awardedOpp,netCosts=awardNet-costsMine,resultNoCosts=value*win,resultWithCosts=resultNoCosts+netCosts;
+$('court').textContent=money(court);$('courtWho').textContent=$('courtPayer').selectedOptions[0].textContent;$('mine').textContent=money(mine);$('oppFull').textContent=money(opp);$('extraMine').textContent=money(mineEx);$('extraOpp').textContent=money(oppEx);$('awardedMine').textContent=money(awardedMine);$('awardedOpp').textContent=money(awardedOpp);$('awardedAmount').textContent=money(Math.abs(awardNet));$('awardedWho').textContent=awardNet>0?'Moja strona':awardNet<0?'Przeciwnik':'Brak · kwoty się równoważą';$('netCosts').textContent=(netCosts>=0?'+':'−')+money(Math.abs(netCosts));$('resultNoCosts').textContent=money(resultNoCosts);$('resultWithCosts').textContent=(resultWithCosts<0?'−':'')+money(Math.abs(resultWithCosts));let claimNet=resultNoCosts-courtMine-mine;$('netto').textContent=(claimNet<0?'−':'')+money(Math.abs(claimNet));$('total').textContent=money(costsMine);$('printMeta').textContent='WPS / WPZ: '+money(value)+' · Szacowana wygrana: '+$('win').selectedOptions[0].textContent}
+function addExtra(name='',amount='',payer='mine'){let d=document.createElement('div');d.className='extra';d.innerHTML='<input class="ename" aria-label="Nazwa wydatku" placeholder="Nazwa kosztu" value=""><input class="eamount" aria-label="Kwota wydatku" type="number" min="0" step="10" placeholder="Kwota"><select class="epayer" aria-label="Kto poniósł koszt"><option value="mine">Moja strona</option><option value="opp">Druga strona</option></select><button class="iconbtn" aria-label="Usuń koszt">×</button>';d.querySelector('.ename').value=name;d.querySelector('.eamount').value=amount;d.querySelector('.epayer').value=payer;d.querySelector('button').onclick=()=>{d.remove();calculate()};d.querySelectorAll('input,select').forEach(x=>x.oninput=calculate);$('extras').appendChild(d);calculate()}
+const ids=['value','myRep','oppRep','win','myMult','oppMult','courtPayer'];ids.forEach(id=>$(id).addEventListener('input',calculate));
+$('add').onclick=()=>addExtra();function getState(){return {value:$('value').value,myRep:$('myRep').checked,oppRep:$('oppRep').checked,courtPayer:$('courtPayer').value,win:$('win').value,myMult:$('myMult').value,oppMult:$('oppMult').value,extras:extras()}}
+function setState(s){if(!s)return;let value=s.value??s.wps??s.wpz;if(value!==undefined)$('value').value=value;if(!s.courtPayer)$('courtPayer').value='mine';for(let id of ids.filter(x=>x!=='value'))if(s[id]!==undefined){if($(id).type==='checkbox')$(id).checked=s[id];else $(id).value=s[id]}$('extras').innerHTML='';(s.extras||[]).forEach(x=>addExtra(x.name,x.amount,x.payer||'mine'));calculate()}
+function history(){try{return JSON.parse(localStorage.getItem('civilCostsHistory')||'[]')}catch{return[]}}
+function drawHistory(){let h=history();$('history').innerHTML='';if(!h.length){$('history').innerHTML='<div class="empty">Zapisane analizy pojawią się tutaj.</div>';return}h.forEach(x=>{let el=document.createElement('div');el.className='histitem';let l=document.createElement('div');l.innerHTML='<strong></strong><small></small>';l.querySelector('strong').textContent=x.title;l.querySelector('small').textContent=x.date+' · WPS / WPZ '+money(x.state.value??x.state.wps??x.state.wpz);let b=document.createElement('b');b.textContent=money(x.total);el.append(l,b);el.title='Kliknij, aby odtworzyć';el.style.cursor='pointer';el.onclick=()=>setState(x.state);$('history').appendChild(el)})}
+$('save').onclick=()=>{let s=getState(),v=+s.value,c=courtFee(v),ownExtra=s.extras.filter(x=>x.payer==='mine').reduce((a,x)=>a+x.amount,0),total=(s.courtPayer==='mine'?c:0)+(+s.myRep?legalFee(v)*+s.myMult:0)+ownExtra;let h=history();h.unshift({title:'Analiza · '+new Date().toLocaleDateString('pl-PL'),date:new Date().toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'}),state:s,total});localStorage.setItem('civilCostsHistory',JSON.stringify(h.slice(0,30)));drawHistory();$('toast').textContent='Analiza zapisana w historii';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)};
+$('clear').onclick=()=>{localStorage.removeItem('civilCostsHistory');drawHistory()};addExtra('Zaliczka na biegłego','','mine');$('pdf').onclick=()=>window.print();calculate();drawHistory();
+</script>
+</body>
+</html>

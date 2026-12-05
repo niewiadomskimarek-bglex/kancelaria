@@ -70,6 +70,14 @@
     },
     {
       "@type": "Question",
+      "name": "Ile mogą wynieść koszty sądowe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orientacyjnie sprawdzisz to w kalkulatorze kosztów sprawy na stronie bizgate-lex.pl: opłata sądowa, koszty pełnomocników, wydatki i rozliczenie kosztów według wyniku. To uproszczony szacunek. Dokładną ocenę przygotuję po zapoznaniu się z Twoją sprawą."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Czy pierwsza rozmowa jest płatna?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -406,6 +414,8 @@
     transition:transform .3s ease, background .3s ease, color .3s ease, border-color .3s ease;}
   .faq details[open] .q-plus{transform:rotate(45deg);background:var(--green);color:#fff;border-color:var(--green);}
   .faq .a{padding:0 22px 20px;font-size:15px;color:var(--text);}
+  .faq .a a{color:var(--green-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+  .faq .a a:hover{color:var(--navy);}
   .faq .a p{margin:0;}
   @media (max-width: 1000px){
     .steps{grid-template-columns:repeat(2,1fr);row-gap:32px;}
@@ -710,6 +720,7 @@
       <h3 class="faq-title">Najczęstsze pytania</h3>
       <div class="faq">
           <details><summary>Ile kosztuje pomoc prawna?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>To zależy od sprawy. Stosuję wynagrodzenie ryczałtowe, stawkę godzinową albo wynagrodzenie podstawowe z dodatkiem za osiągnięty wynik (success fee). Success fee obliczam w czytelny sposób, określony w umowie, więc z góry wiesz, ile zapłacisz w danym scenariuszu. Wycenę zawsze znasz przed rozpoczęciem pracy.</p></div></details>
+          <details><summary>Ile mogą wynieść koszty sądowe?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>Orientacyjnie sprawdzisz to w <a href="kalkulator-kosztow-sprawy.html">kalkulatorze kosztów sprawy</a>: opłata sądowa, koszty pełnomocników, wydatki i rozliczenie kosztów według wyniku. To uproszczony szacunek. Dokładną ocenę przygotuję po zapoznaniu się z Twoją sprawą.</p></div></details>
           <details><summary>Czy pierwsza rozmowa jest płatna?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>Najczęściej nie. Jeśli wymaga na przykład wcześniejszej analizy obszernej dokumentacji, informuję o stawce z góry, zanim cokolwiek zrobię.</p></div></details>
           <details><summary>Gdzie odbywają się spotkania?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>W kancelarii, u klienta albo online, w zależności od tego, co dla Ciebie wygodniejsze. Wiele spraw można prowadzić w całości zdalnie.</p></div></details>
           <details><summary>Czy możliwa jest współpraca poza Wrocławiem?<span class="q-plus" aria-hidden="true">+</span></summary><div class="a"><p>Tak. Prowadzę sprawy przed sądami i urzędami w całej Polsce.</p></div></details>
