@@ -495,6 +495,30 @@
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;}
   }
+
+  /* Poradniki i narzędzia */
+  .block.tools{background:linear-gradient(160deg,var(--navy-dark),#13336b);color:#fff;}
+  .block.tools .eyebrow{color:#7fd6a0;}
+  .block.tools .block-head h2{color:#fff;}
+  .block.tools .block-head p{color:rgba(255,255,255,.78);margin:14px 0 0;font-size:16.5px;line-height:1.6;}
+  .tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+  .tools-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;}
+  .tool-card{position:relative;display:flex;flex-direction:column;background:#fff;color:var(--text);border-radius:16px;padding:22px 22px 20px;
+    box-shadow:0 18px 40px -26px rgba(0,0,0,.6);transition:transform .2s ease, box-shadow .2s ease;}
+  .tool-card:hover{transform:translateY(-3px);box-shadow:0 24px 46px -24px rgba(0,0,0,.65);}
+  .tool-card:focus-visible{outline:3px solid #7fd6a0;outline-offset:3px;}
+  .tc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .tc-ic{width:42px;height:42px;border-radius:12px;background:rgba(46,164,91,.12);color:var(--green-dark);display:flex;align-items:center;justify-content:center;}
+  .tc-ic svg{width:22px;height:22px;}
+  .tc-type{font-family:'Poppins',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:rgba(23,59,124,.08);padding:4px 10px;border-radius:999px;}
+  .tool-card h3{font-size:17.5px;margin:0 0 6px;line-height:1.3;}
+  .tool-card p{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:var(--text-muted);flex:1;}
+  .tc-go{font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;color:var(--green-dark);}
+  .tool-card:hover .tc-go{color:var(--navy);}
+  .tools-note{margin:22px 0 0;font-size:14px;color:rgba(255,255,255,.75);}
+  .tools-note a{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+  @media (max-width: 1000px){ .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width: 640px){ .tools-grid,.tools-grid.two{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -508,6 +532,7 @@
     <div class="nav-links" id="navLinks">
       <a href="#about">About</a>
       <a href="#services">Services</a>
+      <a href="#guides">Guides</a>
       <a href="#how-we-work">How we work</a>
       <a href="#contact">Contact</a>
       <a href="#contact" class="nav-cta">Get in touch</a>
@@ -686,6 +711,18 @@
           </article>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="block tools" id="guides">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Guides and tools</span>
+        <h2>Check it yourself before you call</h2>
+        <p>Practical guides and interactive tools to help you assess your situation. Free, no sign-up.</p>
+      </div>
+      <div class="tools-grid two"><a class="tool-card" href="guides/doing-business-in-poland.html"><span class="tc-top"><span class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="tc-type">Guide</span></span><h3>Doing business in Poland</h3><p>Company, branch or representative office? Check what is open to you depending on where you come from, with a checklist for US companies.</p><span class="tc-go">Check your options →</span></a><a class="tool-card" href="guides/incoterms-2020.html"><span class="tc-top"><span class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span class="tc-type">Tool</span></span><h3>Incoterms 2020</h3><p>Interactive table: who pays for carriage, who clears the goods and when risk passes to the buyer.</p><span class="tc-go">Open the table →</span></a></div>
+      <p class="tools-note">More tools in Polish: <a href="../kalkulator-kosztow-sprawy.html" hreflang="pl">court costs calculator</a>, <a href="../kalkulator-odsetek/" hreflang="pl">statutory interest calculator</a>, <a href="../test-skd.html" hreflang="pl">consumer credit (SKD) test</a>.</p>
     </div>
   </section>
 
