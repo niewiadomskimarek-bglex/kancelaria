@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14213d">
+<title>LEX MACHINA · System Przetrwania w Kancelarii</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LEX MACHINA">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--navy:#14213d;--navy2:#1f3160;--gold:#c9a227;--paper:#f4f1ea;--ink:#1b1b1b;--muted:#6b6b6b;--line:#d9d3c4;--red:#b3261e;--green:#2e7d32}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;
+ background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(20,33,61,.035) 27px 28px)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header{background:var(--navy);color:#fff;padding:14px 18px 16px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+header .min{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+header h1{font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:.06em;margin:6px 0 2px;font-weight:700}
+header h1 span{color:var(--gold)}
+header .sub{font-size:13px;opacity:.9}
+header .ver{font-size:10.5px;opacity:.55;margin-top:6px}
+.seal{position:absolute;right:-14px;top:8px;width:110px;height:110px;opacity:.16;transform:rotate(-14deg)}
+.status{background:#e9e3d3;border-bottom:1px solid var(--line);font-size:11.5px;padding:7px 18px;display:flex;gap:14px;flex-wrap:wrap;color:#444}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e0a800;margin-right:5px;vertical-align:1px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+main{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.id{display:flex;gap:14px;padding:14px;align-items:center;position:relative}
+.avatar{width:58px;height:58px;border-radius:8px;background:var(--navy2);color:var(--gold);display:grid;place-items:center;font:700 24px Georgia,serif;flex:none}
+.id small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.id b{font-size:17px;display:block;padding-right:4px}
+.id .meta b{display:inline;font-size:inherit}
+.id .meta{font-size:12px;color:#444;margin-top:3px;line-height:1.5}
+.bar{height:7px;background:#eee;border-radius:4px;overflow:hidden;margin-top:5px;width:160px;max-width:100%}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#e0a800,var(--green))}
+.stamp{position:absolute;right:12px;bottom:12px;border:2px solid var(--red);color:var(--red);font:700 10px/1 ui-monospace,monospace;padding:4px 6px;transform:rotate(8deg);opacity:.75;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.btn{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:10px;padding:16px 14px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .08s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn:hover{box-shadow:0 4px 14px rgba(20,33,61,.12)}
+.btn .ic{font-size:28px}
+.btn .t{font-weight:700;font-size:14.5px;letter-spacing:.02em;color:var(--navy);margin-top:8px}
+.btn .d{font-size:11.5px;color:var(--muted);margin-top:3px}
+.btn.alarm{border-left-color:var(--red)}
+.btn.alarm .t{color:var(--red)}
+.btn.tools{border-left-color:var(--gold);grid-column:1/-1;min-height:70px;flex-direction:row;align-items:center;gap:14px;justify-content:flex-start}
+.btn.tools .t{margin-top:0}
+footer{font-size:11px;color:var(--muted);text-align:center;padding:20px 18px 30px;line-height:1.6}
+/* panel */
+.ov{position:fixed;inset:0;background:rgba(10,16,32,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.on{display:flex}
+.panel{background:var(--paper);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.ph{position:sticky;top:0;background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.ph h2{margin:0;font:700 17px Georgia,serif;letter-spacing:.04em}
+.x{all:unset;cursor:pointer;font-size:22px;padding:2px 8px;opacity:.8}
+.pb{padding:18px 16px 28px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 16px;position:relative}
+.doc .hdr{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px}
+.doc .big{font:700 21px/1.3 Georgia,serif;color:var(--navy)}
+.doc p{font-size:15px;line-height:1.6;margin:10px 0 0}
+.doc .just{hyphens:auto;font-family:Georgia,serif;font-size:15.5px;line-height:1.75;text-align:justify;text-indent:2em}
+.sig{margin-top:18px;font-size:12px;color:var(--muted);text-align:left;font-style:italic;padding-bottom:30px}
+.pstamp{position:absolute;right:14px;bottom:14px;border:3px double var(--red);color:var(--red);font:800 13px ui-monospace,monospace;padding:5px 9px;transform:rotate(-10deg);opacity:.0;transition:opacity .3s .25s}
+.doc.shown .pstamp{opacity:.8}
+.act{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.b2{all:unset;cursor:pointer;background:var(--navy);color:#fff;border-radius:8px;padding:12px 16px;font-weight:600;font-size:14px;text-align:center;flex:1}
+.b2.sec{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.b2:active{transform:scale(.98)}
+input,select{font:inherit;font-size:16px;padding:11px 12px;border:1px solid #bbb;border-radius:8px;width:100%;background:#fff;color:var(--ink)}
+label{font-size:12px;font-weight:600;color:#444;display:block;margin:12px 0 5px;text-transform:uppercase;letter-spacing:.05em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+.tab{all:unset;cursor:pointer;padding:9px 13px;border-radius:999px;border:1px solid var(--navy);font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap}
+.tab.on{background:var(--navy);color:#fff}
+.res{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:8px;padding:14px}
+.res .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.res .v{font:700 26px Georgia,serif;color:var(--navy);margin:2px 0 8px}
+.res .v2{font-weight:700;font-size:17px}
+.res .n{font-size:12.5px;color:#555;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px;background:#fff}
+td,th{padding:7px 8px;border-bottom:1px solid #eee;text-align:left}
+th{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
+td:last-child,th:last-child{text-align:right}
+tr.hit td{background:#fbf3d6;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{all:unset;cursor:pointer;border:1px solid #bbb;border-radius:999px;padding:6px 11px;font-size:13px;background:#fff}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;color:var(--navy);text-decoration:none;font-weight:600;font-size:14.5px}
+.links a small{font-weight:400;color:var(--muted);font-size:12px;display:block}
+.src{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.src a{color:var(--navy2)}
+/* alarm */
+.ov.red .panel{background:#2a0606;color:#fff}
+.ov.red .ph{background:var(--red)}
+.siren{height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,#300 40px 80px);animation:siren .6s linear infinite}
+@keyframes siren{to{background-position:80px 0}}
+.proc{font-family:ui-monospace,monospace;font-size:14.5px;line-height:1.7}
+.proc li{margin-bottom:8px}
+.proc .code{color:#ffb4ab;font-weight:700}
+.meter{font:800 54px Georgia,serif;text-align:center;color:var(--navy);margin:8px 0}
+.verdict-badge{display:inline-block;padding:5px 10px;border-radius:6px;font-weight:800;font-size:13px;letter-spacing:.05em;color:#fff}
+.small{font-size:12px;color:var(--muted)}
+.spin{display:inline-block;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+ <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="1.5"/><text x="50" y="57" text-anchor="middle" font-size="26" fill="#fff">⚖</text><path id="c" d="M50,50 m-31,0 a31,31 0 1,1 62,0 a31,31 0 1,1 -62,0" fill="none"/><text font-size="7.2" fill="#fff" letter-spacing="1.5"><textPath href="#c">PIECZĘĆ NIEURZĘDOWA • NIEWAŻNA • </textPath></text></svg>
+ <div class="min">Ministerstwo Spraw Beznadziejnych · Departament Terminów Zawitych</div>
+ <h1>LEX <span>MACHINA</span></h1>
+ <div class="sub">Mobilny system wspomagania przetrwania w kancelarii</div>
+ <div class="ver mono">wersja 2.0.1-beta (stabilna inaczej) · nr rej. KRW/000/BRAK</div>
+</header>
+<div class="status mono">
+ <span><span class="dot"></span>Portal Informacyjny: <b id="pi">łączenie…</b></span>
+ <span>Sesja wygaśnie za: <b id="sess">03:00</b></span>
+ <span id="clock"></span>
+</div>
+
+<main>
+ <section class="card id">
+  <div class="avatar" id="av">?</div>
+  <div>
+   <small>Legitymacja użytkownika systemu</small>
+   <b id="uname">Mecenasie</b>
+   <div class="meta mono" id="umeta"></div>
+   <div class="bar"><i id="ubar" style="width:50%"></i></div>
+  </div>
+  <div class="stamp">ZWERYFIKOWANO*</div>
+ </section>
+
+ <div class="grid">
+  <button class="btn" data-m="wyrok"><span class="ic">⚖️</span><span><div class="t">WYDAJ WYROK</div><div class="d">Prawomocnie. Na wszelki wypadek.</div></span></button>
+  <button class="btn" data-m="wyrocznia"><span class="ic">🔮</span><span><div class="t">ZAPYTAJ WYROCZNIĘ</div><div class="d">Przepowiednia zawodowa</div></span></button>
+  <button class="btn alarm" data-m="alarm"><span class="ic">🚨</span><span><div class="t">TRYB AWARYJNY</div><div class="d">Procedura przetrwania dnia</div></span></button>
+  <button class="btn" data-m="uzasadnij"><span class="ic">📜</span><span><div class="t">UZASADNIJ COKOLWIEK</div><div class="d">Generator wywodu prawnego</div></span></button>
+  <button class="btn" data-m="wygram" style="grid-column:1/-1"><span class="ic">🍀</span><span><div class="t">CZY DZIŚ WYGRAM?</div><div class="d">Prognoza procesowa na dziś · aktualizacja raz na dobę</div></span></button>
+  <button class="btn tools" data-m="narzedzia"><span class="ic">🧮</span><span><div class="t">NARZĘDZIA PRAWNIKA</div><div class="d">KZP, terminy, opłata od pozwu, linki — te działają naprawdę</div></span></button>
+ </div>
+</main>
+<footer>
+ System nie stanowi porady prawnej, orzeczenia ani dokumentu urzędowego.<br>
+ Ministerstwo Spraw Beznadziejnych nie istnieje, choć czasem trudno w to uwierzyć.<br>
+ * zweryfikowano wzrokowo, z daleka · Kalkulatory w „Narzędziach” mają charakter pomocniczy.
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true">
+ <div class="panel"><div class="ph"><h2 id="pt"></h2><button class="x" aria-label="Zamknij" onclick="closeP()">✕</button></div><div id="siren"></div><div class="pb" id="pbody"></div></div>
+</div>
+
+<script>
+/* ===== użytkownik ===== */
+const qs=new URLSearchParams(location.search);
+let NAME=(qs.get('u')||qs.get('n')||'').trim();
+if(NAME){try{localStorage.setItem('lm_name',NAME)}catch(e){}}else{try{NAME=localStorage.getItem('lm_name')||''}catch(e){}}
+const DISPLAY=NAME?NAME.replace(/[-_+]/g,' ').replace(/\b\p{L}/gu,c=>c.toUpperCase()):'Mecenasie (anonimowy)';
+function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const TODAY=new Date();const DKEY=TODAY.toISOString().slice(0,10);
+const R=rng(hash(DISPLAY+DKEY));
+const pick=(a,r=Math.random)=>a[Math.floor(r()*a.length)];
+const surv=Math.round(8+R()*88);
+document.getElementById('uname').textContent=DISPLAY;
+document.getElementById('av').textContent=(NAME?DISPLAY:'?').trim().charAt(0).toUpperCase();
+document.getElementById('umeta').innerHTML='Nr legitymacji: LM-'+String(hash(DISPLAY)%90000+10000)+'<br>Poziom przetrwania dziś: <b>'+surv+'%</b> · Kofeina: <b>'+pick(['krytyczna','niewystarczająca','w normie (podejrzane)','nieustalona'],R)+'</b>';
+document.getElementById('ubar').style.width=surv+'%';
+
+/* ===== pasek statusu ===== */
+const piStates=['niestabilne','działa (zaskakujące)','przerwa techniczna','logowanie 3/5','w zawieszeniu (art. 177 k.p.c.)'];
+setTimeout(()=>{document.getElementById('pi').textContent=pick(piStates)},1300);
+let sess=180;setInterval(()=>{sess--;if(sess<0)sess=180;document.getElementById('sess').textContent=String(Math.floor(sess/60)).padStart(2,'0')+':'+String(sess%60).padStart(2,'0')},1000);
+document.getElementById('clock').textContent=TODAY.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+
+/* ===== panel ===== */
+const ov=document.getElementById('ov'),pbody=document.getElementById('pbody'),pt=document.getElementById('pt');
+function openP(title,html,red){pt.textContent=title;pbody.innerHTML=html;ov.classList.toggle('red',!!red);document.getElementById('siren').innerHTML=red?'<div class="siren"></div>':'';ov.classList.add('on');document.body.style.overflow='hidden';pbody.parentElement.scrollTop=0}
+function closeP(){ov.classList.remove('on');document.body.style.overflow='';stopSiren()}
+ov.addEventListener('click',e=>{if(e.target===ov)closeP()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',()=>MOD[b.dataset.m]()));
+const sygn=()=>pick(['I C','II Ca','X GC','IV P','XIII RC','I ACa','VI Nc-e'])+' '+(100+Math.floor(Math.random()*4800))+'/'+String(TODAY.getFullYear()).slice(2);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ===== WYROK ===== */
+const W_TENOR=[
+ 'oddala powództwo w całości, albowiem jest piątek',
+ 'uwzględnia powództwo, choć sam nie wie dlaczego',
+ 'zasądza od pozwanego na rzecz powoda jedną dużą kawę wraz z odsetkami ustawowymi za opóźnienie',
+ 'umarza postępowanie z uwagi na cofnięcie chęci do życia',
+ 'odracza wydanie wyroku do odwołania, a odwołanie do odroczenia',
+ 'stwierdza, że wszyscy mieli trochę racji, i znosi koszty wzajemnie',
+ 'zawiesza postępowanie do czasu, aż drukarka zacznie działać',
+ 'przekazuje sprawę według właściwości sądowi, który jeszcze o tym nie wie',
+ 'nakazuje stronom podać sobie ręce i nigdy więcej się nie widzieć',
+ 'oddala wniosek o oddalenie wniosku',
+ 'uznaje się za niewłaściwy, nieprzygotowany i głodny',
+ 'zasądza od Kancelarii na rzecz Pełnomocnika jeden dzień urlopu, płatny natychmiast',
+ 'zobowiązuje biegłego do sporządzenia opinii uzupełniającej do opinii uzupełniającej',
+ 'przyznaje rację osobie, która ostatnia robiła kawę',
+ 'odrzuca pozew, bo był w złym humorze, a uzasadnienie sporządzi w terminie instrukcyjnym',
+ 'wzywa stronę do uzupełnienia braków formalnych w terminie 7 dni pod rygorem smutku'
+];
+const W_UZ=[
+ 'Sąd dał wiarę zeznaniom świadka, gdyż był ładnie ubrany.',
+ 'Pozostałe wnioski dowodowe Sąd pominął jako zmierzające do przedłużenia postępowania, a Sąd chciał już iść do domu.',
+ 'Rozstrzygnięcie o kosztach oparto na zasadzie słuszności, intuicji i fazie Księżyca.',
+ 'Sąd miał na uwadze doświadczenie życiowe, w szczególności własne.',
+ 'Okoliczności bezsporne Sąd uznał za sporne, aby nie było nudno.',
+ 'Wyrok jest nieprawomocny, ale bardzo stanowczy.'
+];
+function wyrok(){
+ const v=pick(W_TENOR);
+ openP('⚖️ WYROK',`<div class="doc" id="d"><div class="hdr"><span>Sygn. akt ${sygn()}</span><span>${TODAY.toLocaleDateString('pl-PL')}</span></div>
+ <div class="small" style="text-align:center;letter-spacing:.2em">WYROK<br>W IMIENIU ZDROWEGO ROZSĄDKU</div>
+ <p style="text-align:center;font-size:13px;color:#555">Sąd Rejonowy dla Spraw Beznadziejnych, Wydział Ostateczny,<br>w składzie: SSR ${esc(pick(['Temida Ślepa','Iustitia Spóźniona','Alfred Kodeksowy','Wiesława Paragraf']))}, protokolant: nieobecny</p>
+ <p class="big" style="margin-top:14px">Sąd ${esc(v)}.</p>
+ <p class="small" style="margin-top:14px"><b>Uzasadnienie (w skrócie):</b> ${esc(pick(W_UZ))}</p>
+ <div class="sig">— podpis nieczytelny, jak należy —</div><div class="pstamp">PRAWOMOCNE*</div></div>
+ <div class="act"><button class="b2" onclick="MOD.wyrok()">Wydaj kolejny wyrok</button><button class="b2 sec" onclick="apel()">Wnieś apelację</button></div>
+ <p class="small" id="ap"></p>`);
+ requestAnimationFrame(()=>document.getElementById('d').classList.add('shown'));
+}
+function apel(){document.getElementById('ap').textContent=pick(['Apelacja odrzucona — nie uiszczono opłaty w postaci pączka.','Sąd II instancji podzielił w całości ustalenia i dodał od siebie westchnienie.','Apelacja przyjęta do rozpoznania. Termin rozprawy: III kwartał 2031 r.','Sprawa przekazana do ponownego rozpoznania temu samemu Sądowi, który jest tym zachwycony.','Wniesiono w terminie. Gratulacje, to rzadkość.'])}
+
+/* ===== WYROCZNIA ===== */
+const ORACLE=[
+ 'Widzę… widzę termin. Upływa jutro. Ty jeszcze o nim nie wiesz.',
+ 'Dziś zadzwoni klient z pytaniem „krótkim”. Nie będzie krótkie.',
+ 'Biegły przyzna Ci rację. Ale w innej sprawie.',
+ 'W tym tygodniu Portal Informacyjny Cię zaskoczy. Pozytywnie. (Wyrocznia też czasem żartuje.)',
+ 'Pełnomocnik strony przeciwnej złoży pismo w ostatniej minucie przed rozprawą. Jak zawsze.',
+ 'Sąd wezwie do uzupełnienia braków, których nie było. Ale znajdzie.',
+ 'Gwiazdy mówią: zrób kopię zapasową. Gwiazdy rzadko się mylą w kwestiach IT.',
+ 'Dostaniesz uzasadnienie wyroku. Ma 47 stron. Rozstrzygnięcie jest na ostatniej.',
+ 'Klient powie: „ja tylko tak teoretycznie pytam”. To nie jest teoretyczne.',
+ 'Wkrótce spotkasz kogoś, kto powie „przecież to oczywiste”. Nie jest.',
+ 'Twoja kawa ostygnie, zanim się zalogujesz do e-Sądu.',
+ 'Ktoś w kancelarii zabierze Twój długopis. Nie odzyskasz go. Pogódź się.',
+ 'Widzę pozew. Widzę 200 stron załączników. Widzę, że to Ty je czytasz.',
+ 'Rozprawa zostanie odroczona. Dowiesz się o tym na korytarzu sądu.',
+ 'Zbliża się czas rozliczeń z klientem. Wyrocznia zaleca fakturę przed sukcesem.',
+ 'Dziś rozwiążesz problem, nad którym myślałeś tydzień. Pod prysznicem.',
+ 'Prezes Sądu zarządzi coś. Nikt nie będzie wiedział co. Wszyscy się dostosują.',
+ 'Twoje pismo będzie bez literówek. Poza jedną. W nazwisku sędziego.',
+ 'Sekretariat odbierze telefon za pierwszym razem. Wyrocznia nie widzi kiedy.',
+ 'Sprawa, którą uznałeś za prostą, zostanie skierowana do biegłego.'
+];
+const ORAC_LUCK=['Szczęśliwy artykuł: ','Szczęśliwy paragraf: '];
+function wyrocznia(){
+ const art=pick(['art. 5 k.c.','art. 233 § 1 k.p.c.','art. 189 k.p.c.','art. 98 k.p.c.','art. 100 k.p.c.','art. 362 k.c.','art. 455 k.c.','art. 52 k.p.','art. 115 k.c.','art. 405 k.c.','art. 445 k.c.','art. 505¹ k.p.c.']);
+ openP('🔮 WYROCZNIA',`<div class="doc"><div class="hdr"><span>Przepowiednia nr ${Math.floor(Math.random()*9000+1000)}</span><span>moc: ${pick(['słaba','umiarkowana','wiążąca','przemożna'])}</span></div>
+ <p class="small" id="ospin"><span class="spin">🔮</span> Wyrocznia konsultuje się z orzecznictwem…</p>
+ <p class="big" id="otxt" style="display:none"></p>
+ <p class="small" id="oluck" style="display:none;margin-top:14px"></p></div>
+ <div class="act"><button class="b2" onclick="MOD.wyrocznia()">Zapytaj ponownie</button></div>`);
+ setTimeout(()=>{const t=document.getElementById('otxt');if(!t)return;document.getElementById('ospin').style.display='none';t.textContent=pick(ORACLE);t.style.display='block';const l=document.getElementById('oluck');l.textContent=pick(ORAC_LUCK)+art+' · Szczęśliwy kolor teczki: '+pick(['żółty','zielony','różowy','szary jak życie']);l.style.display='block'},1100);
+}
+
+/* ===== TRYB AWARYJNY ===== */
+const PROC=[
+ ['P-1','Zamknij Portal Informacyjny. Oddychaj. Termin i tak biegnie, ale Ty nie musisz.'],
+ ['P-2','Zaparz kawę. Jeżeli kawa już jest — zaparz drugą, na zapas (art. 6 § 1 k.p.c., szybkość postępowania).'],
+ ['P-3','Wyłącz powiadomienia z e-maila na 15 minut. Klient przeżyje. Ty też.'],
+ ['P-4','Napisz listę rzeczy do zrobienia. Wykreśl z niej coś, co już zrobiłeś. Poczuj sukces.'],
+ ['P-5','Sprawdź, czy termin na pewno upływa dziś. Statystycznie w 30% przypadków upływa jutro.'],
+ ['P-6','Odejdź od biurka na 5 minut. Wywód prawny nie ucieknie (niestety).'],
+ ['P-7','Zjedz coś. Batonik z szuflady kolegi kwalifikuje się jako stan wyższej konieczności (art. 424 k.c.).'],
+ ['P-8','Przeczytaj ostatnią wygraną sprawę. Przypomnij sobie, że umiesz.'],
+ ['P-9','Jeżeli dzwoni klient — odbierz głosem osoby, która ma wszystko pod kontrolą. Działa w 60%.'],
+ ['P-10','Zrzuć winę na drukarkę. Drukarka i tak już nic nie traci.'],
+ ['P-11','Popatrz przez okno przez 20 sekund. Zalecenie okulisty i Ministerstwa jednocześnie.'],
+ ['P-12','Zapisz pismo. Teraz. Ctrl+S. Jeszcze raz.'],
+ ['P-13','Powiedz na głos „to nie jest moja wina”. Nie musi być prawdą, ma pomóc.'],
+ ['P-14','Odłóż na jutro wszystko, co nie ma terminu zawitego. Jutro też jest dzień roboczy (zwykle).']
+];
+let actx,osc;
+function siren(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();osc=actx.createOscillator();const g=actx.createGain();g.gain.value=.05;osc.type='sawtooth';osc.connect(g).connect(actx.destination);const t=actx.currentTime;for(let i=0;i<6;i++){osc.frequency.setValueAtTime(620,t+i*.5);osc.frequency.linearRampToValueAtTime(980,t+i*.5+.25);osc.frequency.linearRampToValueAtTime(620,t+i*.5+.5)}osc.start();osc.stop(t+3)}catch(e){}}
+function stopSiren(){try{osc&&osc.stop()}catch(e){}}
+function alarm(){
+ const steps=[...PROC].sort(()=>Math.random()-.5).slice(0,4);
+ const lvl=pick(['ŻÓŁTY — dzień jak co dzień','POMARAŃCZOWY — dwa terminy i rozprawa','CZERWONY — klient dzwoni trzeci raz','PURPUROWY — skrzynka e-mail osiągnęła osobliwość']);
+ openP('🚨 TRYB AWARYJNY',`<p class="mono" style="font-size:13px;color:#ffb4ab;margin:0 0 10px">ALERT AKTYWOWANY · ${new Date().toLocaleTimeString('pl-PL')}<br>Poziom zagrożenia: ${lvl}</p>
+ <p style="font-size:15px;margin:0 0 12px">Wdrożono procedurę przetrwania. Wykonaj kroki w kolejności (lub w dowolnej, nikt nie sprawdza):</p>
+ <ol class="proc">${steps.map(s=>`<li><span class="code">[${s[0]}]</span> ${esc(s[1])}</li>`).join('')}</ol>
+ <div class="act"><button class="b2" style="background:#b3261e" onclick="siren()">🔊 Włącz syrenę</button><button class="b2 sec" onclick="MOD.alarm()">Inna procedura</button></div>
+ <p class="small" style="color:#d9a29c;margin-top:14px">W razie realnego kryzysu: zadzwoń do kolegi z kancelarii. Ma ten sam brelok.</p>`,true);
+}
+
+/* ===== UZASADNIJ ===== */
+const U1=['Mając na uwadze całokształt okoliczności sprawy,','Na wstępie wskazać należy, że','Wbrew twierdzeniom strony przeciwnej,','Nie sposób przy tym pominąć, iż','Z ostrożności procesowej podnieść należy, że','Abstrahując od powyższego, zauważyć trzeba, że','W ugruntowanym orzecznictwie przyjmuje się, że','Z treści art. 5 k.c. w zw. z poczuciem przyzwoitości wynika, że'];
+const U2=['przy uwzględnieniu zasady <i>lex retro non agit</i>','w świetle wykładni celowościowej, systemowej oraz intuicyjnej','na gruncie utrwalonej linii orzeczniczej, której sygnatur chwilowo nie pamiętam','zgodnie z zasadą <i>ignorantia iuris nocet</i>, a ignorantia kawy szkodzi jeszcze bardziej','przy zastosowaniu argumentum a maiori ad minus, a następnie odwrotnie','w zgodzie z zasadami doświadczenia życiowego i logicznego rozumowania (art. 233 § 1 k.p.c.)','zważywszy na <i>clara non sunt interpretanda</i>, co w niniejszej sprawie wymaga szerszej interpretacji'];
+const U3=['przedmiotowe żądanie należy uznać za w pełni uzasadnione','brak jest jakichkolwiek podstaw do przyjęcia odmiennego stanowiska','teza przeciwna nie wytrzymuje konfrontacji z rzeczywistością procesową','zarzuty strony przeciwnej jawią się jako gołosłowne i dodatkowo nieuprzejme','należy dojść do wniosku, który był oczywisty od samego początku','sprawa nie mogła zakończyć się inaczej, niż się zakończy'];
+const U4=['Powyższe znajduje potwierdzenie w wyroku SN z dnia, którego nie sposób obecnie ustalić.','Stanowisko to podziela również doktryna, a przynajmniej ta jej część, z którą rozmawiałem.','Zasadność powyższego jest na tyle oczywista, że jej dalsze wykazywanie stanowiłoby nadużycie cierpliwości Sądu.','Odmienna wykładnia prowadziłaby do wniosków absurdalnych, a absurd mamy już na co dzień.','Tym samym wniosek strony jest nie tylko zasadny, ale wręcz elegancki.','Na marginesie jedynie podnieść należy, że margines również jest po naszej stronie.'];
+const U5=['<i>Dura lex, sed lex</i>, a czasem po prostu <i>dura</i>.','<i>Per analogiam</i> — i to w zupełności wystarcza.','Wobec powyższego wnoszę jak na wstępie.','Co niniejszym wykazano, <i>quod erat demonstrandum</i>.'];
+function uzasadnij(){
+ openP('📜 UZASADNIJ COKOLWIEK',`<label for="uq">Co należy uzasadnić?</label>
+ <input id="uq" placeholder="np. dlaczego wyszedłem wcześniej" maxlength="120">
+ <div class="chips">${['dlaczego nie odpisałem na maila','spóźnienie na rozprawę','trzecią kawę','wyjście o 15:00','brak wniosku dowodowego','urlop w terminie apelacji'].map(c=>`<button class="chip" onclick="uzGen(this.textContent)">${c}</button>`).join('')}</div>
+ <div class="act"><button class="b2" onclick="uzGen()">Wygeneruj uzasadnienie</button></div><div id="uout"></div>`);
+}
+function uzGen(t){
+ const q=document.getElementById('uq');if(t)q.value=t;const topic=(q.value||'stanowiska strony').trim();
+ const s=`${pick(U1)} ${pick(U2)} — w odniesieniu do kwestii <b>${esc(topic)}</b> — ${pick(U3)}. ${(()=>{const a=[...U4].sort(()=>Math.random()-.5);return a[0]+' '+a[1]})()} ${pick(U5)}`;
+ document.getElementById('uout').innerHTML=`<div class="doc shown" style="margin-top:14px"><div class="hdr"><span>UZASADNIENIE</span><span>str. 1 z 47</span></div><p class="just">${s}</p><div class="sig">${esc(DISPLAY)}, pełnomocnik z przekonania</div></div>
+ <div class="act"><button class="b2 sec" onclick="uzGen()">Inne uzasadnienie</button><button class="b2 sec" onclick="cp()">Kopiuj</button></div>`;
+}
+function cp(){const t=document.querySelector('#uout .just').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>alert('Skopiowano. Użycie w prawdziwym piśmie na własną odpowiedzialność.'))}
+
+/* ===== CZY DZIŚ WYGRAM ===== */
+function wygram(){
+ const r=rng(hash(DISPLAY+'|wyg|'+DKEY));const dow=TODAY.getDay(),h=TODAY.getHours();
+ let p=Math.round(r()*100),c;
+ const notes=[];
+ if(dow===5&&h>=15){p=2;notes.push('Reguła piątkowa: po 15:00 w piątek sprawy się nie wygrywa, sprawę się przeżywa.')}
+ if(dow===1){p=Math.max(1,p-20);notes.push('Korekta poniedziałkowa: −20 pkt proc.')}
+ if(dow===0||dow===6){notes.push('Dziś dzień wolny (art. 115 k.c.). Wygrywasz już tym, że nie jesteś w sądzie.');p=100}
+ if(TODAY.getMonth()===11&&TODAY.getDate()>=20)notes.push('Okres przedświąteczny: sądy myślą o pierogach. Wpływ na wynik: nieprzewidywalny.');
+ const col=p>=70?'#2e7d32':p>=40?'#c9a227':'#b3261e';
+ const lab=p>=85?'WYGRANA W CAŁOŚCI':p>=60?'WYGRANA W PRZEWAŻAJĄCEJ CZĘŚCI':p>=40?'KOSZTY ZNIESIONE WZAJEMNIE':p>=15?'ODROCZENIE BEZ TERMINU':'POWOŁANIE BIEGŁEGO';
+ const weather=pick(['Pogoda procesowa: słonecznie z przelotnymi wnioskami dowodowymi.','Pogoda procesowa: mgła w uzasadnieniu, widoczność do 2 akapitów.','Pogoda procesowa: front zażaleniowy nadciąga z zachodu.','Pogoda procesowa: bezwietrznie, sędzia w dobrym nastroju.','Pogoda procesowa: przelotne odroczenia, lokalnie burze na sali.'],r);
+ openP('🍀 CZY DZIŚ WYGRAM?',`<div class="doc shown"><div class="hdr"><span>Prognoza dla: ${esc(DISPLAY)}</span><span>${DKEY}</span></div>
+ <div class="meter" style="color:${col}">${p}%</div>
+ <div style="text-align:center"><span class="verdict-badge" style="background:${col}">${lab}</span></div>
+ <p style="text-align:center;font-size:14px">${weather}</p>
+ ${notes.map(n=>`<p class="small">• ${n}</p>`).join('')}
+ <p class="small" style="margin-top:12px">Prognoza ma charakter prawomocny do północy. Ponowne losowanie niedopuszczalne (<i>ne bis in idem</i>).</p></div>
+ <div class="act"><button class="b2 sec" onclick="this.outerHTML='<p class=small>Zażalenie odrzucone jako niedopuszczalne. Na postanowienie nie przysługuje środek zaskarżenia. Ani pocieszenie.</p>'">Wnieś zażalenie na prognozę</button></div>`);
+}
+
+/* ===== NARZĘDZIA ===== */
+const money=n=>new Intl.NumberFormat('pl-PL',{style:'currency',currency:'PLN',maximumFractionDigits:2}).format(n);
+// § 2 rozporządzenia MS w sprawie opłat za czynności radców prawnych, t.j. Dz.U. 2026 poz. 118 (stawki adwokackie § 2 — Dz.U. 2026 poz. 215 — w tej samej wysokości)
+const KZP2=[[500,90],[1500,270],[5000,900],[10000,1800],[50000,3600],[200000,5400],[2000000,10800],[5000000,15000],[Infinity,25000]];
+// § 3 ust. 1 — postępowanie upominawcze, EPU, nakazowe, europejskie nakazowe
+const KZP3=[[500,60],[1500,180],[5000,600],[10000,1200],[50000,2400],[200000,3600],[Infinity,7200]];
+const fmtR=(arr,i)=>{const lo=i?arr[i-1][0]:0,hi=arr[i][0];return hi===Infinity?'powyżej '+money(lo):(i?'powyżej '+money(lo)+' do '+money(hi):'do '+money(hi))};
+function narzedzia(tab){
+ openP('🧮 NARZĘDZIA PRAWNIKA',`<div class="tabs">${[['kzp','KZP'],['term','Terminy'],['opl','Opłata od pozwu'],['link','Linki']].map(([k,l])=>`<button class="tab" data-t="${k}">${l}</button>`).join('')}</div><div id="tb"></div>`);
+ pbody.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+ showTab(tab||'kzp');
+}
+function showTab(t){
+ pbody.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ const tb=document.getElementById('tb');
+ if(t==='kzp'){
+  tb.innerHTML=`<label for="kw">Wartość przedmiotu sprawy (zł)</label><input id="kw" type="number" inputmode="decimal" min="0" step="1" placeholder="np. 85000">
+  <label for="km">Tryb</label><select id="km"><option value="2">Zwykły — § 2</option><option value="3">Upominawczy / EPU / nakazowy — § 3 ust. 1</option></select>
+  <div id="kr"></div><table id="kt"></table>
+  <p class="src">Stawki z rozporządzenia MS z 22.10.2015 r. w sprawie opłat za czynności radców prawnych, t.j. <a href="https://eli.gov.pl/eli/DU/2026/118/ogl" target="_blank" rel="noreferrer">Dz.U. 2026 poz. 118</a> (stan po zmianie od 1.01.2026). Stawki adwokackie z § 2 są takie same (<a href="https://eli.gov.pl/eli/DU/2026/215/ogl/pol" target="_blank" rel="noreferrer">Dz.U. 2026 poz. 215</a>). Górna granica z § 15 ust. 3: do 6× stawki minimalnej, nie więcej niż WPS. Po skutecznym sprzeciwie lub zarzutach — zasady ogólne (§ 3 ust. 2). Nie obejmuje stawek szczególnych (§ 8–9, praca/ZUS, II instancja).</p>`;
+  const go=()=>{const v=parseFloat(document.getElementById('kw').value),m=document.getElementById('km').value,arr=m==='3'?KZP3:KZP2;
+   let hit=-1;if(v>0)hit=arr.findIndex(([mx])=>v<=mx);
+   document.getElementById('kt').innerHTML='<tr><th>WPS</th><th>Stawka min.</th></tr>'+arr.map((r,i)=>`<tr class="${i===hit?'hit':''}"><td>${fmtR(arr,i)}</td><td>${money(r[1])}</td></tr>`).join('');
+   const kr=document.getElementById('kr');if(hit<0){kr.innerHTML='';return}
+   const min=arr[hit][1],max=Math.max(min,Math.min(6*min,v));
+   kr.innerHTML=`<div class="res"><div class="k">Stawka minimalna (${m==='3'?'§ 3 ust. 1':'§ 2'} pkt ${hit+1})</div><div class="v">${money(min)}</div>
+   <div class="k">Widełki (§ 15 ust. 3)</div><div class="v2">${money(min)} – ${money(max)}</div>
+   <div class="n" style="margin-top:6px">2× ${money(2*min)} · 3× ${money(3*min)} · 6× ${money(6*min)}${6*min>v?' (ograniczone do WPS)':''}<br>+ 17 zł opłaty skarbowej od pełnomocnictwa = <b>${money(min+17)}</b> przy stawce minimalnej</div></div>`};
+  document.getElementById('kw').oninput=go;document.getElementById('km').onchange=go;go();
+ }
+ if(t==='term'){
+  const iso=d=>d.toISOString().slice(0,10);
+  tb.innerHTML=`<div class="row"><div><label for="td">Data doręczenia / zdarzenia</label><input id="td" type="date" value="${new Date(Date.now()-TODAY.getTimezoneOffset()*6e4).toISOString().slice(0,10)}"></div>
+  <div><label for="tn">Długość</label><div class="row" style="grid-template-columns:1fr 1.3fr;gap:6px"><input id="tn" type="number" min="1" value="14" inputmode="numeric"><select id="tu"><option value="d">dni</option><option value="w">tygodni</option><option value="m">miesięcy</option></select></div></div></div>
+  <div class="chips">${[[3,'d'],[7,'d'],[14,'d'],[21,'d'],[30,'d'],[1,'m'],[2,'m']].map(([n,u])=>`<button class="chip" data-n="${n}" data-u="${u}">${n} ${u==='d'?'dni':(n===1?'miesiąc':'miesiące')}</button>`).join('')}</div>
+  <div id="tr"></div>
+  <p class="src">Liczenie wg art. 111–115 k.c. (w zw. z art. 165 § 1 k.p.c.): dnia zdarzenia nie wlicza się; termin w tygodniach/miesiącach kończy się dniem odpowiadającym nazwą/datą, a gdy go brak — ostatnim dniem miesiąca; koniec w sobotę lub dzień ustawowo wolny przesuwa się na najbliższy dzień roboczy. Uwzględnia święta ustawowe (w tym Wigilię od 2025 r.). Nie uwzględnia terminów liczonych w godzinach ani wyjątków z ustaw szczególnych.</p>`;
+  const go=()=>{const ds=document.getElementById('td').value,n=parseInt(document.getElementById('tn').value),u=document.getElementById('tu').value;const out=document.getElementById('tr');
+   if(!ds||!(n>0)){out.innerHTML='';return}
+   const [y,mo,da]=ds.split('-').map(Number);let e;
+   if(u==='d')e=new Date(y,mo-1,da+n);else if(u==='w')e=new Date(y,mo-1,da+7*n);else{const tm=mo-1+n,last=new Date(y,tm+1,0).getDate();e=new Date(y,tm,Math.min(da,last))}
+   const raw=new Date(e),why=[];while(isOff(e)){why.push(offName(e));e.setDate(e.getDate()+1)}
+   const f=d=>d.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+   const left=Math.round((new Date(e.getFullYear(),e.getMonth(),e.getDate())-new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()))/864e5);
+   out.innerHTML=`<div class="res"><div class="k">Termin upływa</div><div class="v">${f(e)}</div><div class="n">${why.length?'Przesunięto z '+f(raw)+' ('+why.join(', ')+').<br>':''}${left>0?'Zostało dni: <b>'+left+'</b>':left===0?'<b style="color:#b3261e">To dziś. Tryb awaryjny zalecany.</b>':'<b>Termin minął '+(-left)+' dni temu.</b> Rozważ art. 168 k.p.c. i mocną kawę.'}</div></div>`};
+  ['td','tn','tu'].forEach(id=>document.getElementById(id).addEventListener('input',go));
+  tb.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.getElementById('tn').value=c.dataset.n;document.getElementById('tu').value=c.dataset.u;go()});go();
+ }
+ if(t==='opl'){
+  tb.innerHTML=`<label for="ow">Wartość przedmiotu sporu (zł)</label><input id="ow" type="number" inputmode="decimal" min="0" placeholder="np. 85000"><div id="or"></div>
+  <p class="src">Art. 13 ust. 1 i 2 ustawy o kosztach sądowych w sprawach cywilnych (t.j. Dz.U. 2025 poz. 1228 ze zm.) — od 23.09.2025 r. górny limit opłaty stosunkowej 100 000 zł. Nie obejmuje art. 13a (konsumenckie sprawy bankowe: max 1000 zł), art. 13b i innych opłat szczególnych. Pełny kalkulator: <a href="../kalkulator-kosztow-sprawy.html">kalkulator kosztów sprawy</a>.</p>`;
+  const go=()=>{const v=parseFloat(document.getElementById('ow').value),o=document.getElementById('or');if(!(v>0)){o.innerHTML='';return}const f=courtFee(v);
+   o.innerHTML=`<div class="res"><div class="k">Opłata od pozwu</div><div class="v">${money(f)}</div><div class="n">${v>20000?'5% WPS'+(f>=100000?' — limit 100 000 zł':'')+'; zaokrąglenie w górę do pełnego złotego':'opłata stała wg progu z art. 13 ust. 1'}<br>Wraz z KZP wg § 2 i opłatą skarbową: ${money(f+KZP2.find(([m])=>v<=m)[1]+17)}</div></div>`};
+  document.getElementById('ow').oninput=go;
+ }
+ if(t==='link'){
+  const L=[['Portal Informacyjny Sądów Powszechnych','portal.wroclaw.sa.gov.pl','https://portal.wroclaw.sa.gov.pl/'],['e-Sąd (EPU)','e-sad.gov.pl','https://www.e-sad.gov.pl/'],['Elektroniczne Księgi Wieczyste','ekw.ms.gov.pl','https://ekw.ms.gov.pl/'],['KRS — wyszukiwarka','wyszukiwarka-krs.ms.gov.pl','https://wyszukiwarka-krs.ms.gov.pl/'],['CEIDG','biznes.gov.pl','https://aplikacja.ceidg.gov.pl/ceidg/ceidg.public.ui/search.aspx'],['ISAP — akty prawne','isap.sejm.gov.pl','https://isap.sejm.gov.pl/'],['SAOS — orzeczenia','saos.org.pl','https://www.saos.org.pl/'],['Orzeczenia sądów powszechnych','orzeczenia.ms.gov.pl','https://orzeczenia.ms.gov.pl/'],['Krajowy Rejestr Zadłużonych','krz.ms.gov.pl','https://krz.ms.gov.pl/'],['Biała lista VAT','podatki.gov.pl','https://www.podatki.gov.pl/wykaz-podatnikow-vat-wyszukiwarka'],['Kalkulator odsetek','bizgate-lex.pl','../kalkulator-odsetek/'],['Kalkulator kosztów sprawy','bizgate-lex.pl','../kalkulator-kosztow-sprawy.html']];
+  tb.innerHTML=`<div class="links">${L.map(([n,d,u])=>`<a href="${u}" target="_blank" rel="noreferrer"><span>${n}<small>${d}</small></span><span>↗</span></a>`).join('')}</div>`;
+ }
+}
+function courtFee(v){if(v<=500)return 30;if(v<=1500)return 100;if(v<=4000)return 200;if(v<=7500)return 400;if(v<=10000)return 500;if(v<=15000)return 750;if(v<=20000)return 1000;return Math.min(100000,Math.ceil(v*.05))}
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function holidays(y){const E=easter(y),add=n=>{const d=new Date(E);d.setDate(d.getDate()+n);return d};const H={};
+ const fix=[[1,1,'Nowy Rok'],[1,6,'Trzech Króli'],[5,1,'Święto Pracy'],[5,3,'Święto 3 Maja'],[8,15,'Wniebowzięcie NMP'],[11,1,'Wszystkich Świętych'],[11,11,'Święto Niepodległości'],[12,25,'Boże Narodzenie'],[12,26,'drugi dzień Świąt']];
+ if(y>=2025)fix.push([12,24,'Wigilia']);
+ fix.forEach(([m,d,n])=>H[`${m}-${d}`]=n);
+ [[0,'Wielkanoc'],[1,'Poniedziałek Wielkanocny'],[49,'Zielone Świątki'],[60,'Boże Ciało']].forEach(([o,n])=>{const d=add(o);H[`${d.getMonth()+1}-${d.getDate()}`]=n});return H}
+const HC={};function hol(d){const y=d.getFullYear();HC[y]=HC[y]||holidays(y);return HC[y][`${d.getMonth()+1}-${d.getDate()}`]}
+function isOff(d){return d.getDay()===0||d.getDay()===6||!!hol(d)}
+function offName(d){return hol(d)||(d.getDay()===6?'sobota':'niedziela')}
+
+const MOD={wyrok,wyrocznia,alarm,uzasadnij,wygram,narzedzia};
+if(qs.get('m')&&MOD[qs.get('m')])MOD[qs.get('m')]();
+</script>
+</body>
+</html>
